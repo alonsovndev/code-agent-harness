@@ -245,6 +245,21 @@ if harness_selected codex; then
     codex_skill_path="${codex_skill_path%/}"
     link_path "$codex_skill_path" "$HOME/.codex/skills/$(basename "$codex_skill_path")"
   done
+
+  # Drop links to workflow skills that were renamed or removed from this clone.
+  for codex_skill_link in "$HOME"/.codex/skills/*; do
+    [ -L "$codex_skill_link" ] && [ ! -e "$codex_skill_link" ] || continue
+    case "$(readlink "$codex_skill_link")" in
+      "$repo_root"/adapters/codex/skills/*)
+        if [ "$dry_run" -eq 1 ]; then
+          printf 'would remove stale link: %s\n' "$codex_skill_link"
+        else
+          rm "$codex_skill_link"
+          printf 'removed stale link: %s\n' "$codex_skill_link"
+        fi
+        ;;
+    esac
+  done
 fi
 
 printf '\nAfter installation, verify from this repository:\n  ./scripts/verify.sh'

@@ -80,8 +80,8 @@ Write these at the workspace root:
   separately by running `/setup-ai` *inside* that sub-repo — this command does not
   do that automatically.
 - A pointer to `specs/` as the shared, cross-repo planning folder for plans spanning
-  multiple sub-repos, written via `/spec-clarify` + `/spec-write` run from the
-  workspace root.
+  multiple sub-repos, written via `/start-work --plan` run from the workspace
+  root.
 - A pointer that global baseline rules load automatically from the machine's
   Code Agent Harness install — this file adds only workspace-specific rules.
 - The custom block, empty on first generation.
@@ -104,7 +104,7 @@ If `specs/` or `specs/.gitignore` is missing, create `specs/.gitignore` with:
 
 This is the same convention the `spec-planning` skill uses, applied upfront so the
 workspace layout is complete immediately rather than waiting for the first
-`/spec-write` run.
+`/start-work` plan.
 
 ## Phase 3 — Report
 
@@ -115,8 +115,8 @@ Report:
 - What was created, updated, or left untouched at the workspace root (custom blocks
   preserved verbatim).
 - A reminder to run `/setup-ai` inside each sub-repo separately for its own
-  AGENTS.md/CLAUDE.md, and to use `/spec-clarify` + `/spec-write` from the workspace
-  root for cross-repo plans.
+  AGENTS.md/CLAUDE.md, and to use `/start-work --plan` from the workspace root for
+  cross-repo plans.
 
 ## Constraints
 

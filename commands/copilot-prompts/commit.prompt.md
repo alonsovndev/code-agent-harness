@@ -8,7 +8,7 @@ Use the `git-commit` skill to create a conventional commit.
 
 Requirements:
 - Run read-only preflight first: current branch, status, staged diff, unstaged diff, and recent log.
-- Before staging, refuse to commit if the branch is `main`, `master`, or detached (empty branch name); tell the user to create or switch to a named working branch (`/start-feature`). Any other named branch is allowed.
+- Before staging, refuse to commit if the branch is `main`, `master`, or detached (empty branch name); tell the user to create or switch to a named working branch (`/start-work`). Any other named branch is allowed.
 - Stage only intended files; never stage secrets or unrelated changes.
 - Generate or validate a Conventional Commit message.
 - Do not add AI/tool co-author trailers or signatures (e.g., `Co-authored-by: ...`).

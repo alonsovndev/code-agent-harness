@@ -14,7 +14,7 @@ The self-tests (`scripts/test-all.sh`) also need:
 
 ## Workflow
 
-1. Sync `main` and start a branch: `/start-feature` (or `git feature <name>`). Use `feature/*`, `fix/*`, `chore/*`, or `hotfix/*`; never commit on `main`.
+1. Start with `/start-work <context or card id>`: it sizes the work, writes a plan to `specs/` for approval when the work is large, then branches from `main`, implements, and commits. To only branch, use `git feature <name>`. Use `feature/*`, `fix/*`, `chore/*`, or `hotfix/*`; never commit on `main`.
 2. Make one concern per branch.
 3. Verify: `./scripts/verify.sh --all`, then `./scripts/test-all.sh`. CI runs `test-all.sh` (self-tests, content lint, and shellcheck) on every pull request, so run it locally first.
 4. Commit with a conventional message (`feat`, `fix`, `chore`, `docs`, `refactor`) and open a PR into `main` with `/create-pr`.

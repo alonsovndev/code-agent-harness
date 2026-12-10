@@ -61,7 +61,7 @@ BREAKING CHANGE: `extends` key behavior changed
 git branch --show-current
 ```
 
-If the command fails or returns an empty branch name (detached HEAD), `main`, or `master`, stop before staging. Do not change the index or working tree. Tell the user to create or switch to a named working branch (see the `git-repo-flow` skill or `/start-feature`). Any other named branch is allowed.
+If the command fails or returns an empty branch name (detached HEAD), `main`, or `master`, stop before staging. Do not change the index or working tree. Tell the user to create or switch to a named working branch (see the `git-repo-flow` skill or `/start-work`). Any other named branch is allowed.
 
 ### 1. Analyze Diff
 
