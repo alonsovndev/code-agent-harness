@@ -1,18 +1,19 @@
 ---
 description: "Start new work from pasted context or a card id: size it, plan large work in specs/ for approval, then branch, implement, commit, and suggest /create-pr"
 name: "Start Work"
-argument-hint: "Pasted context or a card/ticket id such as #123 or PROJ-42"
+argument-hint: "[--plan] pasted context or a card/ticket id such as #123 or PROJ-42"
 agent: "agent"
 ---
 Use the `spec-planning` skill for planning, the `git-repo-flow` skill to create the branch, and the `git-commit` skill for commits.
 
 ## 1. Understand the work
 
+- Add `--plan` (for example `/start-work --plan <context>`) to stop after writing the spec, with no branch or code changes. Use it for planning only, including cross-repo plans from a workspace root.
 - The arguments hold either pasted context (a description, acceptance criteria, a bug report) or a card or ticket id (for example `#123`, `PROJ-42`, a Linear or Jira key, or an issue URL).
 - For an id, fetch the card with whatever is available: `gh issue view <n>` for a GitHub issue, or a connected tracker tool. If nothing can read it, ask the user to paste the card's contents. Never guess what a card says.
 - If the arguments are empty, ask what has to be done.
 - Run read-only preflight: status, current branch, remotes, recent log. Skim `README.md`, `AGENTS.md`, or `CLAUDE.md` and the code the work touches.
-- If something that would change scope or acceptance criteria is unclear, ask at most 3 questions before going on.
+- If something that would change scope or acceptance criteria is unclear, ask at most 3 questions before going on. Large work gets a fuller round in step 3.
 
 ## 2. Classify and size it
 
@@ -21,10 +22,11 @@ Use the `spec-planning` skill for planning, the `git-repo-flow` skill to create 
 
 ## 3. Plan large work before coding
 
-- For large work, say so, explain why in one or two lines, and suggest writing a plan. Wait for the user to agree; if they decline, go on to step 4 with a short inline plan instead.
-- When they agree, write the plan to `specs/<YYYY-MM-DD>-<slug>.md` following the `spec-planning` skill's template (refined requirement, then phases with task, context, constraints, inputs, expected output, done criteria, and suggested owner). Ensure `specs/` exists with a `specs/.gitignore` containing `*` and `!.gitignore`, so plans stay local. Never overwrite an existing spec without asking.
-- Report the spec path and stop. Do not create a branch or edit code until the user approves the plan. Apply any changes they ask for to the spec first.
-- Small work skips this step; state the plan in three to five bullets and continue.
+- For large work, say so, explain why in one or two lines, and suggest writing a plan. Wait for the user to agree; if they decline, go on to step 4 with a short inline plan instead. With `--plan`, skip the suggestion and plan regardless of size.
+- Refine first (the `spec-planning` skill's Step 1): ask at most 5 targeted questions that would change scope, constraints, or acceptance criteria, skipping anything already answered, then recap the Refined Requirement (objective, scope in and out, constraints, non-functional requirements, assumptions marked `TBD`, acceptance criteria, open risks).
+- Then write the plan to `specs/<YYYY-MM-DD>-<slug>.md` following the `spec-planning` skill's template (refined requirement, then phases with task, context, constraints, inputs, expected output, done criteria, and suggested owner). Ensure `specs/` exists with a `specs/.gitignore` containing `*` and `!.gitignore`, so plans stay local. Never overwrite an existing spec without asking.
+- Report the spec path and stop. With `--plan`, the command ends here. Do not create a branch or edit code until the user approves the plan. Apply any changes they ask for to the spec first.
+- Without `--plan`, small work skips this step; state the plan in three to five bullets and continue.
 
 ## 4. Create the branch
 

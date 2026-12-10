@@ -6,13 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- `/start-work` (`$start-work` in Codex, `Start Work` in Copilot): one entry point that takes pasted context or a card id, sizes the work, writes a plan to `specs/` and waits for approval when the work is large, then creates a `feature/fix/chore/hotfix` branch, implements, commits, and suggests `/create-pr`.
+- `/start-work` (`$start-work` in Codex, `Start Work` in Copilot): one entry point that takes pasted context or a card id, sizes the work, writes a plan to `specs/` and waits for approval when the work is large, then creates a `feature/fix/chore/hotfix` branch, implements, commits, and suggests `/create-pr`. `--plan` stops after writing the spec.
 - GitHub Actions CI that runs `scripts/test-all.sh` (self-tests, content lint, and shellcheck) on every pull request and push to `main`.
 - `scripts/lint-content.py`: checks that every original skill has `name` and `description` frontmatter with `name` matching its directory, and that every backticked skill or agent reference resolves.
 
 ### Changed
 
-- **Breaking:** `/start-feature` is replaced by `/start-work` in every harness. Rerun `./scripts/install.sh` so Codex picks up the renamed workflow skill.
+- **Breaking:** `/start-feature`, `/spec-clarify`, and `/spec-write` are replaced by `/start-work` in every harness. Use `/start-work --plan` to only write a spec. Rerun `./scripts/install.sh` so Codex drops the old workflow skills.
 - Self-tests copy the clone with `tar` when `rsync` is missing, instead of `cpio`, which many systems no longer ship.
 - `CONTRIBUTING.md` lists the self-test dependencies.
 

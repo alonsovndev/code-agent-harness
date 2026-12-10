@@ -23,8 +23,8 @@ Requirements:
   markers; preserve the custom region verbatim on re-run, and stop to ask before
   touching either file if it already exists without markers.
 - Ensure `specs/` exists at the workspace root as the shared cross-repo planning folder
-  (same `specs/.gitignore` convention as `spec-planning`), for use with `/spec-clarify` and
-  `/spec-write`.
+  (same `specs/.gitignore` convention as `spec-planning`), for plans written by
+  `/start-work --plan`.
 - Do not generate `.github/copilot-instructions.md` or any per-sub-repo file — this
   command only scaffolds the workspace root.
 - Report detected sub-repos and their classification, any `TBD` items, any
