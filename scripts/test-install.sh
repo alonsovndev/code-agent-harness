@@ -15,7 +15,7 @@ mkdir -p "$clone" "$fixture_home" "$fixture_bin"
 if command -v rsync >/dev/null 2>&1; then
   rsync -a --exclude '.git' "$repo_root/" "$clone/"
 else
-  (cd "$repo_root" && find . -path ./.git -prune -o -print0 | cpio -0pdm --quiet "$clone")
+  tar -C "$repo_root" --exclude ./.git -cf - . | tar -C "$clone" -xf -
 fi
 
 # Stub platform executables so validation cannot make provider or plugin calls.

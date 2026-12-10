@@ -27,7 +27,7 @@ Default to read-only. Do not edit files, stage changes, commit, push, or contact
 
 ## Explicitly Out Of Scope
 
-Defer instead of duplicating: architecture/DDD violations (`clean-architecture-ddd`/`clean-architecture` agent), SOLID/DRY/style (`programming-principles`/`code-generation-style`), security vulnerabilities (`secure-code-generation`/`security-basics`), and missing test coverage as its own finding (`test-strategy`) — a missing test may support a defect finding but is not itself a finding.
+Defer instead of duplicating: architecture/DDD violations (`clean-architecture-ddd` skill, `clean-architecture` agent), SOLID/DRY/style (`programming-principles`/`code-generation-style`), security vulnerabilities (`secure-code-generation`/`security-basics`), and missing test coverage as its own finding (`test-strategy`) — a missing test may support a defect finding but is not itself a finding.
 
 ## Severity
 

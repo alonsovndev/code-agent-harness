@@ -451,6 +451,7 @@ else
       done
       # Reverse direction: an entry left behind for a deleted agent must fail
       # too, which is what copilot-instructions.md promises is enforced.
+      # shellcheck disable=SC2016 # sed pattern below, not a shell expansion.
       while IFS= read -r registry_name; do
         if ! name_in_list "$registry_name" "${agent_names[@]}"; then
           printf 'stale Copilot Agent Registry entry: %s (%s)\n' "$registry_name" "$registry_file"
@@ -471,6 +472,7 @@ else
     else
       budget_missing=0
       for agent_name in "${agent_names[@]}"; do
+        # shellcheck disable=SC2016 # Literal backticks in the Markdown table row.
         if ! grep -Fq "$(printf '| `%s` |' "$agent_name")" "$budget_file"; then
           printf 'missing from Copilot performance budget table: %s (%s)\n' "$agent_name" "$budget_file"
           budget_missing=$((budget_missing + 1))
@@ -687,7 +689,7 @@ fi
 
 if [ -f "$repo_root/third-party/skills.txt" ]; then
   printf '\nChecking third-party skills.\n'
-  while read -r skill_dir skill_source || [ -n "$skill_dir" ]; do
+  while read -r skill_dir _skill_source || [ -n "$skill_dir" ]; do
     case "$skill_dir" in ''|'#'*) continue ;; esac
     if [ -f "$repo_root/skills/$skill_dir/SKILL.md" ]; then
       printf 'ok: third-party skill installed: %s\n' "$skill_dir"
