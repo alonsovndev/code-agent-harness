@@ -31,7 +31,7 @@ mkdir -p "$clone"
 if command -v rsync >/dev/null 2>&1; then
   rsync -a --exclude '.git' "$repo_root/" "$clone/"
 else
-  (cd "$repo_root" && find . -path ./.git -prune -o -print0 | cpio -0pdm --quiet "$clone")
+  tar -C "$repo_root" --exclude ./.git -cf - . | tar -C "$clone" -xf -
 fi
 
 # Runs verify.sh in the clone and reports only whether the parity section
@@ -70,7 +70,7 @@ assert() {
 
 restore() {
   local relative_path="$1"
-  rm -rf "$clone/$relative_path"
+  rm -rf "${clone:?}/$relative_path"
   if [ -e "$repo_root/$relative_path" ]; then
     mkdir -p "$(dirname "$clone/$relative_path")"
     cp -R "$repo_root/$relative_path" "$clone/$relative_path"

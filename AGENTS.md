@@ -28,4 +28,4 @@ Code Agent Harness stores portable configuration for AI coding agents, not appli
 - Restart OpenCode after changing config, agents, commands, or instructions; it does not hot-reload config.
 - Do not symlink whole harness config roots because they include machine-local auth, sessions, caches, telemetry, and trust state.
 - Do not commit secrets or local harness state; `.gitignore` also excludes token, secret, credential, key, cache, session, log, and backup patterns.
-- There are no package manifests or test framework configs in this repo; use `./scripts/verify.sh` as the primary verification step for configuration changes; run `./scripts/test-install.sh`, `./scripts/test-verify.sh`, and `./scripts/test-run-agent.sh` when changing installation, guards, or launcher behavior.
+- There are no package manifests or test framework configs in this repo; use `./scripts/verify.sh` as the primary verification step for configuration changes; run `./scripts/test-all.sh` (install, verify, and launcher self-tests, `scripts/lint-content.py`, and shellcheck) before opening a PR; CI runs the same script.

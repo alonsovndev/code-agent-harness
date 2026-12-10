@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034 # Selection variables are read by the scripts that source this file.
 
 supported_harnesses='claude codex opencode copilot antigravity'
 selected_harnesses=''
