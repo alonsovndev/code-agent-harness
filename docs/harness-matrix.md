@@ -19,7 +19,7 @@ Do not symlink whole harness config roots because they contain local auth, sessi
 
 | Workflow | Skill | Codex skill | Claude command | OpenCode command | Copilot prompt | Antigravity skill `/`command |
 |---|---|---|---|---|---|---|
-| Start working branch (feature/fix/chore/hotfix) | `git-repo-flow` | `$start-feature` | `/start-feature` | `/start-feature` | `Start Feature` | `git-repo-flow` |
+| Start new work from context or a card id (plan, branch, implement, commit) | `spec-planning`, `git-repo-flow`, `git-commit` | `$start-work` | `/start-work` | `/start-work` | `Start Work` | `git-repo-flow` |
 | Sync repo | `git-repo-flow` | `$sync-repo` | `/sync-repo` | `/sync-repo` | `Sync Repo` | `git-repo-flow` |
 | Commit changes | `git-commit` | `$commit` | `/commit` | `/commit` | `Commit` | `git-commit` |
 | Create PR (working branch → main) | `git-create-pr`, `gh-prs` | `$create-pr` | `/create-pr` | `/create-pr` | `Create PR` | `gh-prs` |

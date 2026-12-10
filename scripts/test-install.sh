@@ -184,6 +184,15 @@ assert 'Codex system skills are preserved' grep -Fxq keep "$fixture_home/.codex/
 assert 'curated skills are preserved' grep -Fxq keep "$fixture_home/.codex/skills/curated/SKILL.md"
 assert 'other Codex state is preserved' grep -Fxq keep "$fixture_home/.codex/local-state.txt"
 
+new_fixture 'renamed Codex workflow skill'
+mkdir -p "$fixture_home/.codex/skills"
+ln -s "$clone/adapters/codex/skills/removed-workflow" "$fixture_home/.codex/skills/removed-workflow"
+ln -s "$work_root/elsewhere/missing" "$fixture_home/.codex/skills/user-dangling"
+assert 'Codex install with a stale workflow link succeeds' run_fixture "$clone/scripts/install.sh" --harness codex
+assert 'stale repo workflow link is removed' path_absent "$fixture_home/.codex/skills/removed-workflow"
+assert 'dangling links outside the repo are kept' test -L "$fixture_home/.codex/skills/user-dangling"
+assert 'Codex verification passes after stale link cleanup' run_fixture "$clone/scripts/verify.sh" --harness codex
+
 new_fixture 'existing user configuration'
 mkdir -p "$fixture_home/.claude" "$fixture_home/.config/opencode" "$fixture_home/.copilot"
 printf 'user instructions\n' > "$fixture_home/.claude/AGENTS.md"

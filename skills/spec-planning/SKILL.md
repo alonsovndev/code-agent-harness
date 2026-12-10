@@ -8,7 +8,7 @@ allowed-tools: Read, Write, Bash, Glob, Grep
 
 # Spec Planning Skill
 
-Two-step workflow for turning a raw idea into an execution-ready spec: refine, then write. Backs the `/spec-clarify` and `/spec-write` commands across Claude Code, opencode, and Copilot CLI.
+Two-step workflow for turning a raw idea into an execution-ready spec: refine, then write. Backs the `/spec-clarify` and `/spec-write` commands across Claude Code, opencode, and Copilot CLI. `/start-work` also uses Step 2 to plan large work before it branches and implements.
 
 ## Step 1: Refine (backs `/spec-clarify`)
 

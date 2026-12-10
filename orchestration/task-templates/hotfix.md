@@ -10,7 +10,7 @@ Branch → Isolate → Minimal Fix → Regression Test → Review → Gates → 
 
 ## Phase 1: Branch
 
-- Start with `/start-feature` and choose the `hotfix/*` type from `main`
+- Start with `/start-work` and choose the `hotfix/*` type from `main`
 - Never commit or push on `main`
 
 ## Phase 2: Isolate and Fix

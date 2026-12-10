@@ -22,7 +22,7 @@ Create safe, review-ready GitHub pull requests from the current repository state
 
 - The create-pr invocation itself pre-approves: committing the current changes (with logical splits), pushing the working branch, and creating the PR. Do not ask for approval again inside this flow.
 - Outside this flow, never create a PR from `main` or `master` unless the user explicitly confirms this is intentional.
-- Refuse to start the flow on `main`, `master`, or a detached HEAD — tell the user to run the start-feature command first. Any other named working branch is allowed.
+- Refuse to start the flow on `main`, `master`, or a detached HEAD — tell the user to run the start-work command first. Any other named working branch is allowed.
 - Never push commits on `main`, `master`, or a detached HEAD — not even with explicit approval or inside this flow.
 - Stop and ask before committing only when changes cannot be grouped confidently, or secrets are detected — then never stage secrets.
 - Still gated inside the flow: force-push (explicit approval), PR edits, comments, and merges (explicit approval).
@@ -66,7 +66,7 @@ gh auth status
 
 The create-pr invocation counts as an explicit request to commit the current changes. Inspect staged, unstaged, and untracked changes, and commit pending changes before drafting and opening the PR. If the working tree is clean, continue without creating a commit:
 
-- Refuse to start on `main`, `master`, or a detached HEAD; tell the user to run the start-feature command first.
+- Refuse to start on `main`, `master`, or a detached HEAD; tell the user to run the start-work command first.
 - Split many or mixed changes into logical commits following the `git-commit` skill (Conventional Commits, one logical change per commit). Split silently — do not ask for approval per split.
 - Stop and ask only when changes cannot be grouped confidently or secrets are detected; never stage secrets, credentials, `.env` files, or sensitive configuration.
 - Do not amend, skip hooks, or push protected branches; pushing the working branch is pre-approved and happens in the PR step below.
