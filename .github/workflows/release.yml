@@ -1,0 +1,141 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows-compatibility:
+    name: Validate native Windows before publishing
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test PowerShell 7
+        shell: pwsh
+        run: ./scripts/windows/test-windows.ps1
+      - name: Test Windows PowerShell 5.1
+        shell: powershell
+        run: .\scripts\windows\test-windows.ps1
+
+  winget-package:
+    name: Build and test Windows portable package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test package lifecycle
+        shell: powershell
+        run: .\scripts\windows\test-winget.ps1
+      - name: Build release package and manifests
+        shell: powershell
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: .\scripts\windows\build-winget.ps1 -Version $env:VERSION -OutputDir "$PWD\dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winget-release-assets
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    name: Build and publish GitHub Release
+    needs: [windows-compatibility, winget-package]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Confirm a version tag on main
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Test release source
+        run: ./scripts/test-all.sh
+
+      - name: Produce versioned, checksummed archive
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          filename="code-agent-harness-$VERSION.tar.gz"
+          git archive --format=tar --prefix="code-agent-harness-$VERSION/" "$GITHUB_SHA" |
+            gzip -n > "dist/$filename"
+          sha256sum "dist/$filename" | awk '{print $1}' > "dist/$filename.sha256"
+          test -s "dist/$filename"
+          test -s "dist/$filename.sha256"
+          python3 scripts/render-homebrew-formula.py --version "$VERSION" --sha256 "$(cat "dist/$filename.sha256")" > dist/code-agent-harness.rb
+          test -s dist/code-agent-harness.rb
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: winget-release-assets
+          path: dist
+
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          gh release create "$VERSION" \
+            "dist/code-agent-harness-$VERSION.tar.gz" \
+            "dist/code-agent-harness-$VERSION.tar.gz.sha256" \
+            dist/code-agent-harness.rb \
+            "dist/code-agent-harness-$VERSION-windows-x64.zip" \
+            "dist/code-agent-harness-$VERSION-windows-x64.zip.sha256" \
+            "dist/code-agent-harness-$VERSION-winget-manifests.zip" \
+            --title "Code Agent Harness $VERSION" \
+            --generate-notes \
+            --verify-tag
+
+  homebrew-tap:
+    name: Open Homebrew tap release PR
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Publish formula through a review PR
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          VERSION: ${{ github.ref_name }}
+          TAP: alonsovndev/homebrew-tap
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::Homebrew tap publication skipped: HOMEBREW_TAP_TOKEN not configured."
+            exit 0
+          fi
+          latest="$(gh api repos/alonsovndev/code-agent-harness/releases/latest --jq .tag_name)"
+          if [ "$latest" != "$VERSION" ]; then
+            echo "::notice::Not the latest stable release; refusing to downgrade tap."
+            exit 0
+          fi
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          gh release download "$VERSION" --repo alonsovndev/code-agent-harness --pattern code-agent-harness.rb --dir "$work"
+          gh auth setup-git
+          gh repo clone "$TAP" "$work/tap"
+          cd "$work/tap"
+          base="$(gh repo view "$TAP" --json defaultBranchRef --jq .defaultBranchRef.name)"
+          branch="release/code-agent-harness-$VERSION-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch" "origin/$base"
+          mkdir -p Formula
+          cp "$work/code-agent-harness.rb" Formula/code-agent-harness.rb
+          git add Formula/code-agent-harness.rb
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "code-agent-harness $VERSION"
+          git push origin "$branch"
+          gh pr create --repo "$TAP" --base "$base" --head "$branch" \
+            --title "code-agent-harness $VERSION" \
+            --body "Update the pinned Homebrew formula from the published Code Agent Harness $VERSION release asset. Review before merging."

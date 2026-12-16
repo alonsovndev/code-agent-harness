@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  self-tests:
+    name: Self-tests and lint (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Show tool versions
+        run: |
+          bash --version | head -1
+          python3 --version
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck --version | sed -n 2p
+          else
+            echo "shellcheck unavailable (optional)"
+          fi
+
+      - name: Run self-tests, content lint, and shellcheck where available
+        run: ./scripts/test-all.sh
+
+  windows-native:
+    name: Native Windows PowerShell self-tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Native Windows tests (PowerShell 7)
+        shell: pwsh
+        run: ./scripts/windows/test-windows.ps1
+
+      - name: Native Windows tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\scripts\windows\test-windows.ps1
+  homebrew:
+    name: Homebrew package smoke test
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and install candidate package from a local tap
+        run: |
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          mkdir -p "$work/tap/Formula"
+          git archive --format=tar --prefix=code-agent-harness-v0.0.1/ HEAD | gzip -n > "$work/candidate.tar.gz"
+          digest="$(shasum -a 256 "$work/candidate.tar.gz" | awk '{print $1}')"
+          python3 scripts/render-homebrew-formula.py --version v0.0.1 --sha256 "$digest" > "$work/tap/Formula/code-agent-harness.rb"
+          # Local candidate only; the published formula always uses the immutable GitHub URL.
+          sed -i '' "s|https://github.com/alonsovndev/code-agent-harness/releases/download/v0.0.1/code-agent-harness-v0.0.1.tar.gz|file://$work/candidate.tar.gz|" "$work/tap/Formula/code-agent-harness.rb"
+          git -C "$work/tap" init -b main
+          git -C "$work/tap" add .
+          git -C "$work/tap" -c user.name=CI -c user.email=ci@example.invalid commit -m "Candidate formula"
+          brew tap cah-ci/tap "$work/tap"
+          brew install cah-ci/tap/code-agent-harness
+          brew test cah-ci/tap/code-agent-harness
+          cah version
+          mkdir -p "$work/home"
+          original_home="$HOME"
+          export HOME="$work/home"
+          export CAH_INSTALL_ROOT="$work/data"
+          export CAH_STATE_DIR="$work/state"
+          export CAH_BIN_DIR="$work/bin"
+          test "$(cah version)" = v0.0.1
+          test ! -e "$CAH_INSTALL_ROOT"
+          cah setup --harness codex
+          cah status
+          cah verify --skip-cli-check
+          cah setup --managed
+          test -L "$HOME/.codex/AGENTS.md"
+          test ! -e "$HOME/.claude/AGENTS.md"
+          test ! -e "$HOME/.zshrc"
+          test ! -e "$CAH_BIN_DIR/cah"
+          if cah update; then exit 1; fi
+          # Upgrade the installed package without touching user configuration.
+          link_before="$(readlink "$HOME/.codex/AGENTS.md")"
+          export HOME="$original_home"
+          git archive --format=tar --prefix=code-agent-harness-v0.0.2/ HEAD | gzip -n > "$work/candidate-v2.tar.gz"
+          digest="$(shasum -a 256 "$work/candidate-v2.tar.gz" | awk '{print $1}')"
+          python3 scripts/render-homebrew-formula.py --version v0.0.2 --sha256 "$digest" > "$work/tap/Formula/code-agent-harness.rb"
+          sed -i '' "s|https://github.com/alonsovndev/code-agent-harness/releases/download/v0.0.2/code-agent-harness-v0.0.2.tar.gz|file://$work/candidate-v2.tar.gz|" "$work/tap/Formula/code-agent-harness.rb"
+          git -C "$work/tap" add .
+          git -C "$work/tap" -c user.name=CI -c user.email=ci@example.invalid commit -m "Candidate upgrade"
+          git -C "$(brew --repository cah-ci/tap)" pull --ff-only origin main
+          brew upgrade cah-ci/tap/code-agent-harness
+          brew cleanup cah-ci/tap/code-agent-harness
+          export HOME="$work/home"
+          test "$(cah version)" = v0.0.2
+          test "$(readlink "$HOME/.codex/AGENTS.md")" = "$link_before"
+          test -e "$HOME/.codex/AGENTS.md"
+          cah setup --managed
+          cah verify --skip-cli-check
+          cah uninstall --all
+          test ! -e "$HOME/.codex/AGENTS.md"
+          export HOME="$original_home"
+          brew uninstall cah-ci/tap/code-agent-harness
+          brew untap cah-ci/tap
+
+  winget-package:
+    name: Native Windows portable package smoke test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test two package versions
+        shell: powershell
+        run: .\scripts\windows\test-winget.ps1
