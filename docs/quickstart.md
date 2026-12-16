@@ -8,7 +8,7 @@ Install and authenticate your chosen provider CLI separately (for example Claude
 
 ## Step 1 — install the published release
 
-The repository was recreated with a clean commit history while retaining the project name and release numbering. Versions v0.1.0 through v0.3.1 are historical and their original download URLs are no longer available from this repository. The first planned release from this repository is v0.3.2. Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) before installing; use the Homebrew tap only after its formula has been updated to a publicly available release. Existing installations are not automatically removed.
+Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) for available downloads. The next release is v0.3.2. Use the Homebrew tap only when its formula points to an available release. If a release is unavailable, keep your existing installation or use the documented developer checkout setup.
 
 Choose **one** installation method. Homebrew is recommended on macOS, Linux or WSL2 if already installed. Native Windows uses PowerShell; see [WinGet package status](winget.md).
 

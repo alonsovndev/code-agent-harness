@@ -1,6 +1,6 @@
 # Homebrew installation (macOS / Linux / WSL2)
 
-Homebrew support was introduced in historical v0.2.0. The [official tap](https://github.com/alonsovndev/homebrew-tap) is preserved across the repository recreation. Its old v0.3.1 archive URL is unavailable from the recreated repository; use the formula only after it points to a publicly available new release (v0.3.2 or later). Homebrew owns the `cah` executable and packaged resources; the harness manages selected user-level coding-tool configuration.
+The [official Homebrew tap](https://github.com/alonsovndev/homebrew-tap) provides the package for macOS, Linux and WSL2. Check that the formula points to an available release before installing or upgrading. Homebrew owns the `cah` executable and packaged resources; the harness manages selected user-level coding-tool configuration.
 
 ## Prerequisites
 
@@ -145,7 +145,7 @@ Review the uninstall output before removing the package. Confirm managed tools a
 
 ## Maintaining the tap
 
-The owner has created `alonsovndev/homebrew-tap` and configured `HOMEBREW_TAP_TOKEN` in the main repository. The v0.2.0 release generated [tap PR #1](https://github.com/alonsovndev/homebrew-tap/pull/1), which was merged. The main repository release job generates a formula from the actual archive SHA-256, publishes it as an asset, and opens a tap review PR. There is no automatic merge or default-branch push.
+The release job generates a formula using the actual archive SHA-256, publishes it as an asset, and opens a tap review PR when `HOMEBREW_TAP_TOKEN` is configured. There is no automatic merge or default-branch push.
 
 If rotating the token, use a fine-grained GitHub token restricted to the tap with Contents and Pull requests read/write permission. Store it as the Actions secret; never commit or paste it. If the secret is absent, the release still publishes and the tap job skips. To publish manually, download the formula asset, copy it into `Formula/code-agent-harness.rb` in the tap, and open a PR. See the [release procedure](releasing.md).
 

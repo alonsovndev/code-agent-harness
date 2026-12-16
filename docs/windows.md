@@ -1,6 +1,6 @@
 # Native Windows 11 installation
 
-Code Agent Harness supports native Windows PowerShell and Windows 11 with WSL2 as separate environments. WSL2 can use the [Homebrew package](homebrew.md) or the Linux Bash bootstrap inside WSL, with its own HOME, CLI installations, and configuration. Native Windows uses PowerShell scripts under scripts/windows and Windows user profile paths. Do not use the Unix Bash installer from Git Bash to configure native Windows applications. Homebrew is not a native Windows installer; [WinGet packaging](winget.md) was validated on historical v0.3.1; public catalog installation still requires a new validated release and community manifest approval.
+Code Agent Harness supports native Windows PowerShell and Windows 11 with WSL2 as separate environments. WSL2 can use the [Homebrew package](homebrew.md) or the Linux Bash bootstrap inside WSL, with its own HOME, CLI installations, and configuration. Native Windows uses PowerShell scripts under scripts/windows and Windows user profile paths. Do not use the Unix Bash installer from Git Bash to configure native Windows applications. Homebrew is not a native Windows installer; [WinGet packaging](winget.md) is available for maintainer validation; public catalog installation requires community manifest approval.
 
 ## Prerequisites
 
@@ -59,7 +59,7 @@ Direct PowerShell installer scripts accept -Harness, -All, -DryRun, while the ca
 
 ## No-clone release installation
 
-Download and review the bootstrap before executing it. It resolves the latest stable release and checks its archive digest. After the repository recreation, check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) first; historical versions through v0.3.1 are not downloadable from this repository. The first planned new release is v0.3.2.
+Download and review the bootstrap before executing it. It resolves the latest stable release and checks its archive digest. Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) for available downloads.
 
 ~~~powershell
 & { $installer = Join-Path $env:TEMP 'cah-bootstrap.ps1'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/alonsovndev/code-agent-harness/main/scripts/windows/bootstrap.ps1' -OutFile $installer -UseBasicParsing -ErrorAction Stop; & $installer }

@@ -49,7 +49,7 @@ Copilot exposes equivalent named prompts; Antigravity exposes related first-part
 
 ## Quickstart — install without cloning
 
-The repository was recreated with a clean commit history while retaining the project name and release numbering. Versions v0.1.0 through v0.3.1 are historical and their original download URLs are no longer available from this repository. The first planned release from this repository is v0.3.2. Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) before installing; use the Homebrew tap only after its formula has been updated to a publicly available release. Existing installations are not automatically removed.
+Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) for available downloads. The next release is v0.3.2. Use the Homebrew tap only when its formula points to an available release. If a release is unavailable, keep your existing installation or use the documented developer checkout setup.
 
 Choose **one** installation method. Homebrew is recommended on macOS, Linux or WSL2 if already installed. Native Windows can use the PowerShell bootstrap; see [WinGet package status](docs/winget.md) for the separately approved community catalog channel.
 
@@ -204,7 +204,7 @@ Start with [concrete scenarios and sample outputs](docs/example-workflows.md) or
 - No automatic provider invocation, shared chat history, model switching, GitHub merging, or production deployment is provided.
 - Vendor tooling, pricing, authentication, and supported config paths are determined by each provider; verify loading with the installed version.
 
-See [Security and setup](docs/setup-and-replication.md), [Known platform limitations](docs/harness-matrix.md#known-limitations), [Third-party notices](THIRD_PARTY_NOTICES.md), [Content provenance](CONTENT_PROVENANCE.md), [Privacy notice](PRIVACY.md), and [Security policy](SECURITY.md).
+See [Security and setup](docs/setup-and-replication.md), [Known platform limitations](docs/harness-matrix.md#known-limitations), [Third-party notices](THIRD_PARTY_NOTICES.md), [Content and contribution policy](CONTENT_PROVENANCE.md), [Privacy notice](PRIVACY.md), and [Security policy](SECURITY.md).
 
 ## Documentation
 
