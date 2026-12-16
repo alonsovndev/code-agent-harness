@@ -51,7 +51,10 @@ try {
                 Write-Host "Configured version: $($active.version)"
                 $managed = @(Get-CahManagedTools)
                 Write-Host "Managed tools: $(if ($managed.Count) { $managed -join ' ' } else { 'none' })"
-                if ($active.version -ne $packageVersion) { Write-Host 'Run cah setup --managed to refresh after upgrade.' }
+                if ($active.version -ne $packageVersion) {
+                    if ($managed.Count) { Write-Host 'Run cah setup --managed to refresh after upgrade.' }
+                    else { Write-Host 'Run cah setup to select tools after upgrade.' }
+                }
             }
             exit 0
         }
@@ -83,17 +86,24 @@ try {
                 $selected = @(Select-CahChecklist)
                 if (-not $selected.Count) { Write-Host 'Cancelled; no changes made.'; exit 0 }
             }
-            if ($ownsActive -and $active.version -ne $packageVersion -and -not ($managedOnly -or $all)) {
-                throw 'Package upgraded; run cah setup --managed before adding tools.'
+            $reconcile = $managedOnly -or $all
+            if ($ownsActive -and $active.version -ne $packageVersion -and -not $reconcile) {
+                if (@(Get-CahManagedTools).Count) {
+                    throw 'Package upgraded; run cah setup --managed before adding tools.'
+                }
+                # No provider anchors remain (e.g. after uninstall). Reconcile shared
+                # skills and any stale owned copies through the normal installer.
+                $reconcile = $true
             }
             $global:LASTEXITCODE = 0
-            & (Join-Path $repo 'scripts\windows\install.ps1') -Harness $selected -All:$all -ReconcileManaged:($managedOnly -or $all)
+            & (Join-Path $repo 'scripts\windows\install.ps1') -Harness $selected -All:$all -ReconcileManaged:$reconcile
             if (-not $? -or $LASTEXITCODE -ne 0) { exit 1 }
             exit 0
         }
         if (-not $ownsActive) { throw 'WinGet configuration not set up or owned by another source; run cah setup or migrate first.' }
         if ($command -in @('doctor','verify') -and $active.version -ne $packageVersion) {
-            throw 'Package upgraded; run cah setup --managed before validation.'
+            if (@(Get-CahManagedTools).Count) { throw 'Package upgraded; run cah setup --managed before validation.' }
+            throw 'Package upgraded; run cah setup to select tools before validation.'
         }
     } else {
         if (-not $active) { throw 'Harness not installed; execute scripts/windows/install.ps1 or bootstrap.ps1.' }

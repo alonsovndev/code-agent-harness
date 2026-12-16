@@ -55,19 +55,24 @@ using System.Reflection;
 
     $manifest = Join-Path $work 'manifests'
     [void](New-Item -ItemType Directory -Path $manifest)
+    # Windows PowerShell 5.1 UTF8 adds a BOM that older WinGet clients cannot
+    # recognize before a first-line schema header. Emit UTF-8 without BOM.
+    # The WinGet 1.11 client embeds schema 1.10.0. Keep local-install
+    # manifests compatible; prepare newer catalog manifests separately.
     $id = 'AlonsoVNDev.CodeAgentHarness'
     $number = $Version.Substring(1)
     $url = "https://github.com/alonsovndev/code-agent-harness/releases/download/$Version/$filename"
-    @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.version.1.6.0.schema.json
+    $manifestBody = @"
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.version.1.10.0.schema.json
 PackageIdentifier: $id
 PackageVersion: $number
 DefaultLocale: en-US
 ManifestType: version
-ManifestVersion: 1.6.0
-"@ | Set-Content -LiteralPath (Join-Path $manifest "$id.yaml") -Encoding UTF8
-    @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+ManifestVersion: 1.10.0
+"@
+    [IO.File]::WriteAllText((Join-Path $manifest "$id.yaml"), ($manifestBody + [Environment]::NewLine), (New-Object Text.UTF8Encoding($false)))
+    $manifestBody = @"
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
 PackageIdentifier: $id
 PackageVersion: $number
 PackageLocale: en-US
@@ -87,11 +92,12 @@ Tags:
 - developer-tools
 - coding-agents
 ManifestType: defaultLocale
-ManifestVersion: 1.6.0
-"@ | Set-Content -LiteralPath (Join-Path $manifest "$id.locale.en-US.yaml") -Encoding UTF8
+ManifestVersion: 1.10.0
+"@
+    [IO.File]::WriteAllText((Join-Path $manifest "$id.locale.en-US.yaml"), ($manifestBody + [Environment]::NewLine), (New-Object Text.UTF8Encoding($false)))
     # Portable installers do not support a manifest Scope field; select user scope at install time.
-    @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+    $manifestBody = @"
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
 PackageIdentifier: $id
 PackageVersion: $number
 InstallerType: zip
@@ -106,8 +112,9 @@ Installers:
   InstallerUrl: $url
   InstallerSha256: $digest
 ManifestType: installer
-ManifestVersion: 1.6.0
-"@ | Set-Content -LiteralPath (Join-Path $manifest "$id.installer.yaml") -Encoding UTF8
+ManifestVersion: 1.10.0
+"@
+    [IO.File]::WriteAllText((Join-Path $manifest "$id.installer.yaml"), ($manifestBody + [Environment]::NewLine), (New-Object Text.UTF8Encoding($false)))
     # The portable package is unsigned; integrity is bound by the manifest SHA-256.
     New-CahPackageZip -SourceDir $manifest -Destination $manifestZip
     Write-Host "Built $zip, checksum and WinGet manifests."

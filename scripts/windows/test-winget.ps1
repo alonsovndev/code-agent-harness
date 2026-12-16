@@ -114,6 +114,9 @@ try {
     Expand-Archive -LiteralPath (Join-Path $assets 'code-agent-harness-v0.0.2-windows-x64.zip') -DestinationPath $package
     Assert-Cah ((& $exe version) -eq 'v0.0.2') 'package upgrade changes version'
     Expect-Failure @('verify','--skip-cli-check')
+    Expect-Failure @('setup','--harness','codex')
+    $status = Run-Cah @('status') | Out-String
+    Assert-Cah ($status.Contains('Configured version: v0.0.1') -and $status.Contains('Managed tools: claude opencode') -and $status.Contains('cah setup --managed')) 'selective setup cannot skip refresh of existing providers'
     $originalRetired = Get-Content -LiteralPath $retiredCopy -Raw
     Add-Content -LiteralPath $retiredCopy -Value 'user modification'
     Expect-Failure @('setup','--managed')
@@ -139,6 +142,36 @@ try {
     $ledger = Get-Content -LiteralPath (Join-Path $env:CAH_WINDOWS_STATE_DIR 'targets.json') -Raw | ConvertFrom-Json
     Assert-Cah (@($ledger.entries).Count -eq 0) 'uninstall clears ownership ledger'
     Assert-Cah (Test-Path -LiteralPath $community) 'uninstall preserves community skill'
+    # Regression: an upgrade after uninstalling every tool leaves an older
+    # active source but no provider anchors. Selective setup must recover it.
+    & $builder -Version v0.0.3 -OutputDir $assets
+    Remove-Item -LiteralPath $package -Recurse -Force
+    Expand-Archive -LiteralPath (Join-Path $assets 'code-agent-harness-v0.0.3-windows-x64.zip') -DestinationPath $package
+    $status = Run-Cah @('status') | Out-String
+    Assert-Cah ($status.Contains('Installed: v0.0.3') -and $status.Contains('Configured version: v0.0.2') -and $status.Contains('Managed tools: none') -and $status.Contains('Run cah setup to select tools after upgrade.')) 'empty upgrade state gives actionable setup guidance'
+    Expect-Failure @('setup','--managed')
+    Run-Cah @('setup','--harness','opencode')
+    Run-Cah @('verify','--skip-cli-check')
+    $status = Run-Cah @('status') | Out-String
+    Assert-Cah ($status.Contains('Configured version: v0.0.3') -and $status.Contains('Managed tools: opencode')) 'selective setup recovers empty upgrade state'
+    Assert-Cah (Test-Path -LiteralPath $community) 'empty upgrade preserves unrelated community skill'
+    # Also cover selective uninstall, which retains shared first-party skills.
+    Run-Cah @('uninstall','--harness','opencode')
+    $ledger = Get-Content -LiteralPath (Join-Path $env:CAH_WINDOWS_STATE_DIR 'targets.json') -Raw | ConvertFrom-Json
+    Assert-Cah (@($ledger.entries).Count -gt 0) 'selective uninstall retains shared ownership'
+    $status = Run-Cah @('status') | Out-String
+    Assert-Cah ($status.Contains('Managed tools: none')) 'no providers remain after selective uninstall'
+    # Simulate the older active version in this isolated fixture.
+    $activeState = Get-Content -LiteralPath $active -Raw | ConvertFrom-Json
+    $activeState.version = 'v0.0.2'
+    $activeState | ConvertTo-Json | Set-Content -LiteralPath $active
+    Run-Cah @('setup','--harness','opencode')
+    Run-Cah @('verify','--skip-cli-check')
+    $status = Run-Cah @('status') | Out-String
+    Assert-Cah ($status.Contains('Configured version: v0.0.3') -and $status.Contains('Managed tools: opencode')) 'selective setup reconciles shared-only upgrade state'
+    Run-Cah @('uninstall','--all')
+    Assert-Cah ((Get-Content -LiteralPath $original -Raw).Trim() -eq 'user instructions') 'recovery preserves original user configuration'
+    Assert-Cah (Test-Path -LiteralPath $community) 'recovery cleanup preserves community skill'
     Remove-Item -LiteralPath $package -Recurse -Force
     $manifest = Join-Path $work 'manifest'
     Expand-Archive -LiteralPath (Join-Path $assets 'code-agent-harness-v0.0.2-winget-manifests.zip') -DestinationPath $manifest
@@ -154,9 +187,13 @@ try {
             'installer' { 'AlonsoVNDev.CodeAgentHarness.installer.yaml' }
             'defaultLocale' { 'AlonsoVNDev.CodeAgentHarness.locale.en-US.yaml' }
         }
-        $body = Get-Content -LiteralPath (Join-Path $manifest $file) -Raw
-        $header = '# yaml-language-server: $schema=https://aka.ms/winget-manifest.' + $kind + '.1.6.0.schema.json'
+        $manifestPath = Join-Path $manifest $file
+        $bytes = [IO.File]::ReadAllBytes($manifestPath)
+        Assert-Cah ($bytes.Length -gt 0 -and $bytes[0] -eq 0x23) "manifest starts with schema comment without BOM: $kind"
+        $body = [IO.File]::ReadAllText($manifestPath, (New-Object Text.UTF8Encoding($false, $true)))
+        $header = '# yaml-language-server: $schema=https://aka.ms/winget-manifest.' + $kind + '.1.10.0.schema.json'
         Assert-Cah ($body.StartsWith($header, [StringComparison]::Ordinal)) "schema header for $kind"
+        Assert-Cah (($body -split '\r?\n') -ccontains 'ManifestVersion: 1.10.0') "manifest schema version for $kind"
     }
     $hash = (Get-FileHash -LiteralPath (Join-Path $assets 'code-agent-harness-v0.0.2-windows-x64.zip')).Hash
     Assert-Cah ($installer.Contains($hash)) 'manifest digest matches portable ZIP'
