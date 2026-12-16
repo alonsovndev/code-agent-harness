@@ -59,15 +59,15 @@ using System.Reflection;
     $number = $Version.Substring(1)
     $url = "https://github.com/alonsovndev/code-agent-harness/releases/download/$Version/$filename"
     @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.version.1.6.0.schema.json
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.version.1.12.0.schema.json
 PackageIdentifier: $id
 PackageVersion: $number
 DefaultLocale: en-US
 ManifestType: version
-ManifestVersion: 1.6.0
+ManifestVersion: 1.12.0
 "@ | Set-Content -LiteralPath (Join-Path $manifest "$id.yaml") -Encoding UTF8
     @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
 PackageIdentifier: $id
 PackageVersion: $number
 PackageLocale: en-US
@@ -87,11 +87,11 @@ Tags:
 - developer-tools
 - coding-agents
 ManifestType: defaultLocale
-ManifestVersion: 1.6.0
+ManifestVersion: 1.12.0
 "@ | Set-Content -LiteralPath (Join-Path $manifest "$id.locale.en-US.yaml") -Encoding UTF8
     # Portable installers do not support a manifest Scope field; select user scope at install time.
     @"
-# yaml-language-server: `$schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+# yaml-language-server: `$schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
 PackageIdentifier: $id
 PackageVersion: $number
 InstallerType: zip
@@ -106,7 +106,7 @@ Installers:
   InstallerUrl: $url
   InstallerSha256: $digest
 ManifestType: installer
-ManifestVersion: 1.6.0
+ManifestVersion: 1.12.0
 "@ | Set-Content -LiteralPath (Join-Path $manifest "$id.installer.yaml") -Encoding UTF8
     # The portable package is unsigned; integrity is bound by the manifest SHA-256.
     New-CahPackageZip -SourceDir $manifest -Destination $manifestZip
