@@ -58,6 +58,7 @@ jobs:
           VERSION: ${{ github.ref_name }}
         run: |
           [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          python3 -c 'import sys; sys.exit(0 if tuple(map(int, sys.argv[1][1:].split("."))) >= (0, 3, 2) else "Release version must be v0.3.2 or later; historical tags must not be reused")' "$VERSION"
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
 
       - name: Test release source
@@ -101,6 +102,7 @@ jobs:
   homebrew-tap:
     name: Open Homebrew tap release PR
     needs: publish
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

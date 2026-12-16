@@ -1,6 +1,6 @@
 # Homebrew installation (macOS / Linux / WSL2)
 
-Homebrew support is available starting with [v0.2.0](https://github.com/alonsovndev/code-agent-harness/releases/tag/v0.2.0). The [official tap](https://github.com/alonsovndev/homebrew-tap) is published. Homebrew owns the `cah` executable and packaged resources; the harness manages selected user-level coding-tool configuration.
+Homebrew support was introduced in historical v0.2.0. The [official tap](https://github.com/alonsovndev/homebrew-tap) is preserved across the repository recreation. Its old v0.3.1 archive URL is unavailable from the recreated repository; use the formula only after it points to a publicly available new release (v0.3.2 or later). Homebrew owns the `cah` executable and packaged resources; the harness manages selected user-level coding-tool configuration.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ command -v cah
 cah version
 ~~~
 
-For v0.2.0, the package reports `code-agent-harness 0.2.0` and the CLI reports `v0.2.0`. Newer releases report their respective versions. The Homebrew launcher is normally `$(brew --prefix)/bin/cah`. Homebrew verifies the pinned SHA-256 before installing.
+For v0.3.2, once published and installed, the package should report `code-agent-harness 0.3.2` and the CLI should report `v0.3.2`. Later releases report their respective versions. The Homebrew launcher is normally `$(brew --prefix)/bin/cah`. Homebrew verifies the pinned SHA-256 before installing.
 
 If your Homebrew version requires tap trust, review the formula and trust only this package if you choose to proceed: `brew trust --formula alonsovndev/tap/code-agent-harness`. Do not grant whole-tap trust just to clear unrelated warnings.
 

@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Prepare v0.3.2 as the first release from the recreated repository; keep package identifiers, CLI name, Homebrew tap and version sequence.
+- Restore CI, release automation and published WinGet smoke testing; correct release and historical evidence references.
+- Preserve historical attribution, privacy and security policies, provenance and owner approval gates. No claim of legal clearance.
+- Reject publication of versions below v0.3.2 and skip public tap updates from private-repository tag events.
+
+## Historical development notes (through v0.3.1)
+
+Earlier releases v0.1.0, v0.1.1, v0.2.0, v0.3.0 and v0.3.1 are retained in the private archive. The notes below are retained as historical development notes, not reconstructed per-version release notes.
+
 ### Added
 
 - Native Windows 11 PowerShell installation, verification and safe uninstall using fingerprinted managed copies; Windows cah CLI and checksummed no-clone release bootstrap, plus isolated PowerShell 7/5.1 CI tests.
@@ -22,7 +33,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - Track displaced user config paths and restore backed-up files, directories and symlinks on uninstall, without overwriting changed user destinations.
-- Prepared a first-party-only initial distribution by independently rewriting previously adapted commit and interface-review instructions.
+- Prepared an intended first-party distribution by replacing previously adapted commit and interface-review instructions; provenance review remains open.
 - Removed community skill and marketplace plugin installers, external skill references, and associated runtime checks.
 - **Breaking:** `/start-feature`, `/spec-clarify`, and `/spec-write` are replaced by `/start-work` in every harness. Use `/start-work --plan` to only write a spec. Rerun `./scripts/install.sh` so Codex drops the old workflow skills.
 - Self-tests copy the clone with `tar` when `rsync` is missing, instead of `cpio`, which many systems no longer ship.
@@ -33,9 +44,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - The `bug-finder` agent referred to the `clean-architecture-ddd` skill as an agent.
 - Existing shellcheck findings in the scripts.
 
-## [0.1.0] - not yet tagged
+## Historical v0.1.0 initial development
 
-First release candidate, covering the work merged through PR #11.
+Initial development, including work through historical PR #11.
 
 ### Added
 
@@ -54,4 +65,3 @@ First release candidate, covering the work merged through PR #11.
 - Substantial work requires a dedicated branch; removed the shared Python venv policy (PR #11).
 
 [Unreleased]: https://github.com/alonsovndev/code-agent-harness/compare/main...HEAD
-[0.1.0]: https://github.com/alonsovndev/code-agent-harness/tree/main

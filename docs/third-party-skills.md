@@ -29,29 +29,49 @@ Native Windows:
 
 Existing whole-directory links are migrated to per-skill entries. Tracked backups of earlier user-owned roots are restored first. An unrecognized foreign symlink, a conflicting skill name, or unexpected modifications cause a safe refusal rather than a replacement. Use `--dry-run` / `-DryRun` to preview.
 
-## Optional skills.sh integration (PR 2)
+## Optional skills.sh integration
 
 Code Agent Harness offers a **thin, opt-in bridge** to the independent `skills` CLI. It does not run during `cah install`, `cah verify`, `cah update`, or `cah uninstall`, and never downloads or bundles community skills on its own.
 
-Install the upstream CLI separately using a supported Node.js runtime (currently Node.js 22.20+):
+The catalog, plans and add/update dry-runs do not require the upstream CLI. To execute an actual installation, review the upstream CLI's source, license and current requirements in the [official CLI documentation](https://skills.sh/docs/cli). Install it separately using a supported Node.js runtime (Node.js 22.20+ was the documented requirement at the earlier integration review):
 
 ```bash
 npm install --global skills
 ```
 
-With a release-installed `cah` command, run:
+With a release-installed `cah` command, first preview the intended operation. These examples identify external skills for illustration, not endorsement or verified license clearance.
 
 ```bash
-# A skill shared across all frontend projects; no need to copy it 19 times.
+# Example: preview a reusable skill for selected assistants.
+cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex --dry-run
+```
+
+Review the current upstream source, license, scripts, requested permissions and scope before proceeding. A dry-run previews the command; it does not download or audit the skill. Only after that review, run the same command without `--dry-run` if you choose to install. Inspect the upstream audit results and do not proceed if the findings are unacceptable.
+
+```bash
 cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex
 cah skills list --global
 cah skills check
-cah skills update impeccable --global
+```
 
-# Only one project needs a particular SEO skill.
+For a project-local example, change into the target application repository first:
+
+```bash
+cah skills add addyosmani/web-quality-skills --skill seo --project --agent claude --dry-run
+# After reviewing this skill and its scope, optionally install it:
 cah skills add addyosmani/web-quality-skills --skill seo --project --agent claude
 cah skills list --project
 ```
+
+Review upstream changes and applicable licenses before updating an installed skill:
+
+```bash
+cah skills update impeccable --global --dry-run
+# After review, optionally update:
+cah skills update impeccable --global
+```
+
+Community skills retain their respective upstream licenses and notices. Installing them separately does not grant permission to copy their contents into CAH or redistribute them under CAH's MIT license.
 
 From a **developer checkout** (without a released `cah` CLI), invoke `bash ./scripts/community-skills.sh` followed by the same `list`, `check`, `add`, or `update` arguments. On native Windows, use `& .\scripts\windows\community-skills.ps1` from PowerShell, or `cah skills ...` when the Windows launcher is installed. Install the skill inside the actual application directory for project-scoped use, *not* inside the Code Agent Harness checkout.
 
@@ -63,7 +83,7 @@ The upstream CLI owns its lock files, skill source, installation and update logi
 
 For details and additional sources, see the [official skills.sh CLI documentation](https://skills.sh/docs/cli) and the [supported agent paths](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
-## Curated catalog and technology profiles (PR 3)
+## Curated catalog and technology profiles
 
 `catalog/community-skills.json` is a small, versioned, **reference-only** catalog. Its entries point to upstream skills.sh listings and suggest whether to install globally or per project; they are not downloaded, pinned, automatically updated, endorsed, or independently security-audited.
 

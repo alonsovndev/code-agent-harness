@@ -49,7 +49,9 @@ Copilot exposes equivalent named prompts; Antigravity exposes related first-part
 
 ## Quickstart — install without cloning
 
-Choose **one** installation method. Homebrew support was introduced in [v0.2.0](https://github.com/alonsovndev/code-agent-harness/releases/tag/v0.2.0). Native Windows can use the PowerShell bootstrap; the portable [WinGet package](docs/winget.md) passed local-manifest testing in v0.3.1 but is not yet approved for the public community catalog. See [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest).
+The repository was recreated with a clean commit history while retaining the project name and release numbering. Versions v0.1.0 through v0.3.1 are historical and their original download URLs are no longer available from this repository. The first planned release from this repository is v0.3.2. Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) before installing; use the Homebrew tap only after its formula has been updated to a publicly available release. Existing installations are not automatically removed.
+
+Choose **one** installation method. Homebrew is recommended on macOS, Linux or WSL2 if already installed. Native Windows can use the PowerShell bootstrap; see [WinGet package status](docs/winget.md) for the separately approved community catalog channel.
 
 ### Homebrew — macOS / Linux / WSL2
 
@@ -95,7 +97,7 @@ cah doctor
 cah verify
 ~~~
 
-With v0.2.0+, `cah verify` checks the managed tools by default. Use explicit `--harness` flags to inspect a subset or `--all` to inspect every supported tool. Noninteractive installs require explicit tool selection (`--harness` or `--all`; PowerShell `-Harness` or `-All`). For a fixed version pass `--version v0.2.0` or `-Version v0.2.0`. The bootstrap URL follows the moving `main` branch; pinned-tag URLs remain available for reproducibility.
+With v0.2.0+, `cah verify` checks the managed tools by default. Use explicit `--harness` flags to inspect a subset or `--all` to inspect every supported tool. Noninteractive installs require explicit tool selection (`--harness` or `--all`; PowerShell `-Harness` or `-All`). For a fixed version, pass a tag actually published in this repository, such as `--version v0.3.2` or `-Version v0.3.2` once available. The bootstrap URL follows the moving `main` branch; a published tag can be used to pin the script.
 
 **Standalone update:** Starting with v0.2.0, `cah update` refreshes the latest stable release for tools already managed by this installation. `cah status` lists these tools, and `cah verify` checks them by default. Use `cah install --harness NAME` to add a tool, or explicit `--harness` / `--all` to override the update selection. Existing v0.1.0/v0.1.1 users should specify the version and their existing tool selection for the first upgrade. Updates leave PATH alone unless explicitly requested. Discovery uses existing managed links on Unix and the native ownership ledger on Windows; it does not adopt unrelated vendor configurations. If no managed tools are found, specify tools explicitly.
 
@@ -163,27 +165,25 @@ The repository contains:
 
 ## Optional third-party skills
 
-Use independently installed [skills.sh](https://skills.sh) skills **alongside**, not inside, the first-party harness. For example, install **Impeccable once globally** for multiple frontend projects instead of maintaining a copy in every repository:
+Use independently installed [skills.sh](https://skills.sh) skills **alongside**, not inside, the first-party harness. CAH provides a reference-only catalog and an optional bridge to the separately installed upstream CLI. Community skills are not bundled, endorsed, or automatically installed; they retain their respective licenses.
 
-~~~bash
-npm install -g skills  # requires a supported Node.js runtime (22.20+)
-cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex
-cah skills list --global
-cah skills check  # read-only update check; not a security scan
-~~~
-
-When using a development checkout rather than an installed `cah` command, call `bash ./scripts/community-skills.sh` or the Windows `scripts/windows/community-skills.ps1` with the same arguments. **Nothing is installed automatically** by the harness; adding or updating requires an explicit skill and scope. Third-party skills need source, license, script, permission and audit review. See [Third-party skills and migration](docs/third-party-skills.md).
-
-**Explore curated profiles without installing anything:**
+Explore the catalog and preview suggested installations without downloading skills:
 
 ~~~bash
 cah skills catalog
 cah skills profiles
-cah skills profile frontend
 cah skills plan frontend --agent claude --agent codex
 ~~~
 
-The plan recommends global installations for reusable skills such as Impeccable and project-local installations for skills such as SEO. It **prints commands only**; review each source and run selected commands explicitly from the correct project. On macOS/Linux/WSL2, catalog commands require Python 3 (standard library only); the native Windows implementation uses PowerShell and does not require Python. See [Catalog contribution policy](catalog/README.md).
+For example, preview a global installation of an external UI skill (Impeccable) without invoking the upstream CLI:
+
+~~~bash
+cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex --dry-run
+~~~
+
+Catalog entries are discovery references, not licensing or security approvals. Review the actual upstream source, license, scripts, permissions and audit findings before installing or updating. Choose global or project scope explicitly; a plan prints commands only.
+
+See [Third-party skills and migration](docs/third-party-skills.md) for prerequisites, installation, project scope, updates, and Windows or development-checkout usage. See [Catalog contribution policy](catalog/README.md) for how listings are maintained.
 
 ## Examples worth trying
 

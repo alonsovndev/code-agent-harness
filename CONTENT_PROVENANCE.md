@@ -10,14 +10,16 @@ Contributors must disclose copied or adapted text/code, upstream URL and exact r
 
 ## Historical review record
 
+Historical evidence is retained in an access-restricted archive of the prior repository. The old public commit, tag and workflow URLs do not resolve in the recreated repository. Identifiers below refer to archived evidence; they are not a claim of public access or clearance.
+
 | Evidence | Status |
 |---|---|
-| [Historical notices](https://github.com/alonsovndev/code-agent-harness/blob/889fa09a227def660dd44b85a9f8d26d595a91dd/THIRD_PARTY_NOTICES.md) | Identified earlier MIT and Apache-2.0 adaptations and on-demand external skills. Exact upstream versions and applicable rights remain to be checked. |
-| [Replacement commit](https://github.com/alonsovndev/code-agent-harness/commit/f65459133af1d2e39e25c5dfde688a0a9aedadb1) | Replaced identified adapted skill guidance. A replacement commit is evidence of an edit, not proof of independent authorship. |
-| [First-party cleanup notices](https://github.com/alonsovndev/code-agent-harness/commit/d619de8d2a6e98e6fa7eccd774097670dbeaa1f1) | Recorded intended first-party distribution. |
-| [v0.3.1 source](https://github.com/alonsovndev/code-agent-harness/tree/v0.3.1) | Reviewed identified replacement git-commit skill, ui-polish skill and five ui-polish agent adapters; earlier supplemental UI guidance and external installer manifests absent from current tracked payload. No exhaustive similarity audit or upstream revision verification completed. |
+| Historical notices (`889fa09a227def660dd44b85a9f8d26d595a91dd`, `THIRD_PARTY_NOTICES.md`) | Identified earlier MIT and Apache-2.0 adaptations and on-demand external skills. Exact upstream versions and applicable rights remain to be checked. |
+| Replacement commit (`f65459133af1d2e39e25c5dfde688a0a9aedadb1`) | Replaced identified adapted skill guidance. A replacement commit is evidence of an edit, not proof of independent authorship. |
+| First-party cleanup notices (`d619de8d2a6e98e6fa7eccd774097670dbeaa1f1`) | Recorded intended first-party distribution. |
+| Archived v0.3.1 source | Reviewed identified replacement git-commit skill, ui-polish skill and five ui-polish agent adapters; earlier supplemental UI guidance and external installer manifests absent from current tracked payload. No exhaustive similarity audit or upstream revision verification completed. |
 | [Third-party notices](THIRD_PARTY_NOTICES.md) | Retains historical attribution and separates reference metadata from bundled code. |
-| [v0.3.1 WinGet smoke test](https://github.com/alonsovndev/code-agent-harness/actions/runs/49698073356) | Installation and uninstallation passed. Technical validation is not legal clearance. |
+| Archived v0.3.1 WinGet smoke test (run 49698073356) | Installation and uninstallation passed. Technical validation is not legal clearance. |
 
 ## Current-tree screening (2026-12-15)
 
@@ -34,16 +36,20 @@ Baseline: commit `05b4cd91fb80c7adefba23c5ba929c060a9bfe8e` on main. The tree in
 
 Do not include confidential legacy examples, employer documents, raw diffs or private contractual material in public PRs or audit records. Record sensitive evidence through an authorized private process.
 
-## Owner decision before a fresh repository
+## Repository cutover record (2026-12-16)
 
-Do not recreate or publicly distribute a clean-history snapshot until these items are resolved. Keep an authorized, access-restricted evidence record of historical source revisions, applicable licenses/notices, previous releases and the review decisions. If retention itself is restricted, consult the rights holder or counsel on lawful handling.
+The owner recreated the repository privately, preserved the previous repository privately and chose to continue release numbering. All 355 non-workflow tracked files matched the archived snapshot by blob hash and mode. Three missing workflow files were restored in PR #1; main CI passed (run [49771411481](https://github.com/alonsovndev/code-agent-harness/actions/runs/49771411481)). The owner reports restoring the Homebrew secret. No new release or public visibility change was performed in this cutover review. These technical facts do not resolve rights or ownership questions.
+
+## Owner review before public distribution
+
+The private recreation has occurred; do not publicly distribute the snapshot until these items are resolved. Keep an authorized, access-restricted evidence record of historical source revisions, applicable licenses/notices, previous releases and the review decisions. If retention itself is restricted, consult the rights holder or counsel on lawful handling.
 
 - [ ] Confirm rights under employment/client agreements and obtain any required permission; identify files requiring independent replacement or removal.
 - [ ] Compare historical external adaptations against exact upstream revisions and determine what notice or redistribution duties survive for current and prior releases. Keep applicable notices in every relevant distribution.
 - [ ] Complete the outstanding file-by-file review and record decisions for retained content. Do not label unreviewed content independently authored.
 - [ ] Address known forks, clones, prior packages, public history and cached references with affected parties as appropriate. A new root commit does not remove existing copies or resolve prior obligations.
-- [ ] Approve the exact audited snapshot, verify CI and fresh installs/upgrades, and authorize repository recreation separately. Never move existing release tags or silently replace assets.
-- [ ] Preserve the repository name, CLI and tap if approved. Before cutover, plan for the old release URL becoming unavailable, restore required repository settings and release workflow secrets securely, and publish a new unused version with a new archive/checksum. Update and test the tap formula separately; never reuse the old digest for a changed archive.
+- [ ] Approve the exact audited snapshot for public distribution and verify fresh installs/upgrades. Never move existing release tags or silently replace assets.
+- [ ] Preserve the repository name, CLI and tap. Restore remaining repository settings and publish a new unused version (v0.3.2) with a new archive/checksum only after approval. Update and test the tap formula separately; never reuse the old digest for a changed archive.
 
 Keep historical attribution and evidence until their disposition is approved; do not remove required notices to make the new repository appear first-party.
 

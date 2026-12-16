@@ -1,6 +1,6 @@
 # Native Windows — WinGet distribution
 
-The v0.3.0 release introduced a user-scoped x64 portable ZIP and WinGet manifests. Its real Windows local-manifest test was blocked by WinGet's archive scan (0x8a150060); the published ZIP was confirmed to contain nonstandard backslash entry names. The v0.3.1 release corrected those names and reduced the package to runtime files. Real Windows testing and the [published WinGet smoke test](https://github.com/alonsovndev/code-agent-harness/actions/runs/49698073356) passed with security checks enabled. Repeat for each new candidate. **The package is not yet in the public WinGet catalog.** Use the [PowerShell bootstrap](windows.md) until Microsoft accepts the manifest. Native ARM64 and x86 packages are not provided; WSL2 can use Homebrew instead.
+The v0.3.0 release introduced a user-scoped x64 portable ZIP and WinGet manifests. Its real Windows local-manifest test was blocked by WinGet's archive scan (0x8a150060); the published ZIP was confirmed to contain nonstandard backslash entry names. The v0.3.1 release corrected those names and reduced the package to runtime files. Real Windows testing and the archived WinGet smoke test (run 49698073356) passed with security checks enabled. Repeat for each new candidate, beginning with v0.3.2 from the recreated repository. Historical release assets are no longer available from the original public URLs. **The package is not yet in the public WinGet catalog.** Use the [PowerShell bootstrap](windows.md) until Microsoft accepts the manifest. Native ARM64 and x86 packages are not provided; WSL2 can use Homebrew instead.
 
 ## Expected public installation (after catalog approval)
 
@@ -73,7 +73,7 @@ Run on x64 Windows from a clean committed checkout:
 
 ~~~powershell
 .\scripts\windows\test-winget.ps1
-.\scripts\windows\build-winget.ps1 -Version v0.3.1 -OutputDir .\dist
+.\scripts\windows\build-winget.ps1 -Version v0.3.2 -OutputDir .\dist
 ~~~
 
 The build uses git archive with an explicit runtime allowlist, the Windows .NET Framework C# compiler, PowerShell and the ZIP APIs. Archive names use explicit forward slashes and the completed ZIP is checked for unsafe, duplicate and noncanonical paths before its digest is calculated. This avoids the legacy .NET CreateFromDirectory path-separator behavior. See [Microsoft's ZIP path separator documentation](https://learn.microsoft.com/en-us/dotnet/framework/migration-guide/mitigation-ziparchiveentry-fullname-path-separator). It creates the portable executable and resources, the SHA-256 file and three WinGet manifest files in a separate ZIP. The release workflow builds the assets from the approved tag, gates publication on native tests and uploads them to GitHub Releases. The package identifier is proposed, not reserved.
