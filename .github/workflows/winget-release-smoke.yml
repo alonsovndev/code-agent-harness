@@ -1,0 +1,111 @@
+name: WinGet published release smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published stable release tag (vX.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  install-published-package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate and install published package with WinGet
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:VERSION -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Expected a stable release tag.' }
+          function Invoke-Checked([string] $File, [string[]] $Arguments) {
+              & $File @Arguments
+              if ($LASTEXITCODE -ne 0) { throw "$File failed ($LASTEXITCODE): $Arguments" }
+          }
+          $work = Join-Path $env:RUNNER_TEMP 'cah-winget-release-smoke'
+          [void](New-Item -ItemType Directory -Path $work)
+          [void](New-Item -ItemType Directory -Path (Join-Path $work 'logs'))
+          $env:CAH_WINDOWS_USER_HOME = Join-Path $work 'fixture home'
+          $env:CAH_WINDOWS_DATA_DIR = Join-Path $work 'data'
+          $env:CAH_WINDOWS_STATE_DIR = Join-Path $work 'state'
+          $env:CAH_WINDOWS_BIN_DIR = Join-Path $work 'standalone bin'
+          $manifestZip = "code-agent-harness-$env:VERSION-winget-manifests.zip"
+          Invoke-Checked 'gh' @('release','download',$env:VERSION,'--repo',$env:GITHUB_REPOSITORY,'--pattern',$manifestZip,'--dir',$work)
+          $manifest = Join-Path $work 'manifest'
+          Expand-Archive -LiteralPath (Join-Path $work $manifestZip) -DestinationPath $manifest
+          Invoke-Checked 'winget.exe' @('--version')
+          # This is a disposable CI runner. Enable local manifests, not scan overrides.
+          # Local-manifest portable packages are registered under DefaultSource, not
+          # the public winget catalog. Avoid Store agreements on this disposable runner.
+          $productCode = 'AlonsoVNDev.CodeAgentHarness__DefaultSource'
+          $registration = Join-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' $productCode
+          if (Test-Path -LiteralPath $registration) { throw 'Expected a clean runner without a pre-existing local package.' }
+          $installed = $false
+          $configured = $false
+          try {
+              Invoke-Checked 'winget.exe' @('settings','--enable','LocalManifestFiles')
+              # Remove only the unrelated Store source on the disposable hosted runner.
+              # Do not filter uninstall to the community source: it excludes local packages.
+              Invoke-Checked 'winget.exe' @('source','remove','--name','msstore','--disable-interactivity')
+              Invoke-Checked 'winget.exe' @('validate','--manifest',$manifest)
+              Invoke-Checked 'winget.exe' @('install','--manifest',$manifest,'--scope','user','--disable-interactivity','--verbose-logs')
+              $installed = $true
+              if (-not (Test-Path -LiteralPath $registration)) { throw "Expected local portable registration missing: $productCode" }
+              $link = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links\cah.exe'
+              if (-not (Test-Path -LiteralPath $link -PathType Leaf)) { throw 'WinGet command alias missing.' }
+              $env:Path = "$(Split-Path -Parent $link);$env:Path"
+              $actual = (Get-Command cah.exe -ErrorAction Stop).Source
+              if ($actual -ine $link) { throw "Unexpected command alias: $actual" }
+              $version = & $link version
+              if ($LASTEXITCODE -ne 0 -or $version -cne $env:VERSION) { throw 'Installed version mismatch.' }
+              Invoke-Checked $link @('status')
+              if (Test-Path -LiteralPath $env:CAH_WINDOWS_STATE_DIR) { throw 'Installation must not configure providers.' }
+              $original = Join-Path $env:CAH_WINDOWS_USER_HOME '.claude\AGENTS.md'
+              [void](New-Item -ItemType Directory -Force -Path (Split-Path -Parent $original))
+              Set-Content -LiteralPath $original -Value 'CI original configuration'
+              Invoke-Checked $link @('setup','--harness','claude','--harness','opencode')
+              $configured = $true
+              Invoke-Checked $link @('verify','--skip-cli-check')
+              Invoke-Checked $link @('uninstall','--all')
+              $configured = $false
+              if ((Get-Content -LiteralPath $original -Raw).Trim() -cne 'CI original configuration') { throw 'Original configuration was not restored.' }
+              # Use the exact local portable registration, without a catalog source filter.
+              Invoke-Checked 'winget.exe' @('uninstall','--product-code',$productCode,'--scope','user','--disable-interactivity','--verbose-logs')
+              $installed = $false
+              if (Test-Path -LiteralPath $link) { throw 'WinGet command alias remains after uninstall.' }
+              if (Test-Path -LiteralPath $registration) { throw 'WinGet registration remains after uninstall.' }
+          } finally {
+              try {
+                  if ($configured) { Invoke-Checked $link @('uninstall','--all') }
+                  if ($installed) { Invoke-Checked 'winget.exe' @('uninstall','--product-code',$productCode,'--scope','user','--disable-interactivity','--verbose-logs') }
+              } finally {
+                  Invoke-Checked 'winget.exe' @('settings','--disable','LocalManifestFiles')
+              }
+          }
+      - name: Locate WinGet diagnostic logs
+        if: always()
+        shell: powershell
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'cah-winget-release-smoke\logs'
+          [void](New-Item -ItemType Directory -Force -Path $destination)
+          foreach ($source in @(
+              (Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir'),
+              (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\DiagOutputDir')
+          )) {
+              if (Test-Path -LiteralPath $source) {
+                  Get-ChildItem -LiteralPath $source -Filter '*.log' -File | Copy-Item -Destination $destination -Force
+              }
+          }
+      - name: Collect WinGet diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: winget-diagnostics
+          path: ${{ runner.temp }}/cah-winget-release-smoke/logs/*.log
+          if-no-files-found: ignore
