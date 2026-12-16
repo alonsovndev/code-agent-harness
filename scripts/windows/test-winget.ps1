@@ -191,9 +191,9 @@ try {
         $bytes = [IO.File]::ReadAllBytes($manifestPath)
         Assert-Cah ($bytes.Length -gt 0 -and $bytes[0] -eq 0x23) "manifest starts with schema comment without BOM: $kind"
         $body = [IO.File]::ReadAllText($manifestPath, (New-Object Text.UTF8Encoding($false, $true)))
-        $header = '# yaml-language-server: $schema=https://aka.ms/winget-manifest.' + $kind + '.1.12.0.schema.json'
+        $header = '# yaml-language-server: $schema=https://aka.ms/winget-manifest.' + $kind + '.1.10.0.schema.json'
         Assert-Cah ($body.StartsWith($header, [StringComparison]::Ordinal)) "schema header for $kind"
-        Assert-Cah (($body -split '\r?\n') -ccontains 'ManifestVersion: 1.12.0') "manifest schema version for $kind"
+        Assert-Cah (($body -split '\r?\n') -ccontains 'ManifestVersion: 1.10.0') "manifest schema version for $kind"
     }
     $hash = (Get-FileHash -LiteralPath (Join-Path $assets 'code-agent-harness-v0.0.2-windows-x64.zip')).Hash
     Assert-Cah ($installer.Contains($hash)) 'manifest digest matches portable ZIP'
