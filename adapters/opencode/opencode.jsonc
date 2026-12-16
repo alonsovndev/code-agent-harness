@@ -1,0 +1,17 @@
+{
+  // Template only. scripts/install.sh writes ~/.config/opencode/opencode.jsonc with a machine-local absolute instructions path.
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["REPO_ROOT/instructions/AGENTS.md"],
+  "skills": {
+    "paths": ["REPO_ROOT/skills", "~/.config/opencode/skills"]
+  },
+  "permission": {
+    "edit": "ask",
+    "bash": {
+      "*": "allow",
+      "git reset --hard*": "deny",
+      "rm -rf*": "deny"
+    },
+    "webfetch": "ask"
+  }
+}

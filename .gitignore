@@ -1,0 +1,36 @@
+.DS_Store
+.env
+.env.*
+
+# Secrets and auth
+*token*
+*secret*
+*credential*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Local tool state
+node_modules/
+logs/
+cache/
+sessions/
+session-store.db*
+history.jsonl
+daemon.*
+*.lock
+*.log
+skills/synced/
+
+# Installer backups (scripts/install.sh)
+*.backup-*
+
+# Third-party skills installed from skills.sh (see third-party/skills.txt)
+skills/vercel-react-best-practices/
+skills/vite/
+skills/find-skills/
+skills/ant-design/
+skills/tdd/

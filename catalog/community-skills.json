@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "verified_listing_date": "2026-12-13",
+  "disclaimer": "Discovery references only. Listings, licenses, code and security must be reviewed before each installation. No third-party content is bundled or endorsed.",
+  "skills": [
+    {
+      "id": "impeccable",
+      "source": "pbakaus/impeccable",
+      "skill": "impeccable",
+      "title": "Impeccable",
+      "category": "frontend",
+      "recommended_scope": "global",
+      "description": "Cross-project UI and visual quality guidance.",
+      "url": "https://skills.sh/pbakaus/impeccable/impeccable"
+    },
+    {
+      "id": "vercel-react-best-practices",
+      "source": "vercel-labs/agent-skills",
+      "skill": "vercel-react-best-practices",
+      "title": "React Best Practices",
+      "category": "frontend",
+      "recommended_scope": "global",
+      "description": "React performance, rendering and component practices.",
+      "url": "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices"
+    },
+    {
+      "id": "seo",
+      "source": "addyosmani/web-quality-skills",
+      "skill": "seo",
+      "title": "Web SEO",
+      "category": "frontend",
+      "recommended_scope": "project",
+      "description": "Search optimization for public-facing web applications.",
+      "url": "https://skills.sh/addyosmani/web-quality-skills/seo"
+    },
+    {
+      "id": "accessibility",
+      "source": "addyosmani/web-quality-skills",
+      "skill": "accessibility",
+      "title": "Web Accessibility",
+      "category": "frontend",
+      "recommended_scope": "global",
+      "description": "Accessibility practices and checks for web experiences.",
+      "url": "https://skills.sh/addyosmani/web-quality-skills/accessibility"
+    },
+    {
+      "id": "seo-audit",
+      "source": "coreyhaines31/marketingskills",
+      "skill": "seo-audit",
+      "title": "SEO Audit",
+      "category": "frontend",
+      "recommended_scope": "project",
+      "description": "Focused audits for sites where search discoverability matters.",
+      "url": "https://skills.sh/coreyhaines31/marketingskills/seo-audit"
+    },
+    {
+      "id": "clean-architecture",
+      "source": "ciembor/agent-rules-books",
+      "skill": "clean-architecture",
+      "title": "Clean Architecture",
+      "category": "backend",
+      "recommended_scope": "global",
+      "description": "Architecture guidance to complement first-party engineering standards.",
+      "url": "https://skills.sh/ciembor/agent-rules-books/clean-architecture"
+    },
+    {
+      "id": "test-driven-development",
+      "source": "obra/superpowers",
+      "skill": "test-driven-development",
+      "title": "Test-Driven Development",
+      "category": "backend",
+      "recommended_scope": "global",
+      "description": "TDD discipline for implementation and verification.",
+      "url": "https://skills.sh/obra/superpowers/test-driven-development"
+    },
+    {
+      "id": "building-native-ui",
+      "source": "expo/skills",
+      "skill": "building-native-ui",
+      "title": "Expo Native UI",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "Native UI guidance for Expo-based mobile apps.",
+      "url": "https://skills.sh/expo/skills/building-native-ui"
+    },
+    {
+      "id": "vercel-react-native-skills",
+      "source": "vercel-labs/agent-skills",
+      "skill": "vercel-react-native-skills",
+      "title": "React Native Practices",
+      "category": "mobile",
+      "recommended_scope": "global",
+      "description": "Performance and design patterns for React Native development.",
+      "url": "https://skills.sh/vercel-labs/agent-skills/vercel-react-native-skills"
+    },
+    {
+      "id": "github-actions-efficiency",
+      "source": "github/awesome-copilot",
+      "skill": "github-actions-efficiency",
+      "title": "GitHub Actions Efficiency",
+      "category": "devops",
+      "recommended_scope": "project",
+      "description": "Optimize CI workflow runtime, caching and job execution for a repository.",
+      "url": "https://skills.sh/github/awesome-copilot/github-actions-efficiency"
+    },
+    {
+      "id": "dependency-audit",
+      "source": "coreyhaines31/cybersecurity-skills",
+      "skill": "dependency-audit",
+      "title": "Dependency Audit",
+      "category": "devops",
+      "recommended_scope": "project",
+      "description": "Dependency risk review in a specific software repository.",
+      "url": "https://skills.sh/coreyhaines31/cybersecurity-skills/dependency-audit"
+    },
+    {
+      "id": "expo-cicd-workflows",
+      "source": "expo/skills",
+      "skill": "expo-cicd-workflows",
+      "title": "Expo CI/CD Workflows",
+      "category": "devops",
+      "recommended_scope": "project",
+      "description": "Build and validate Expo EAS CI/CD workflow configuration.",
+      "url": "https://skills.sh/expo/skills/expo-cicd-workflows"
+    },
+    {
+      "id": "mcp-builder",
+      "source": "anthropics/skills",
+      "skill": "mcp-builder",
+      "title": "MCP Builder",
+      "category": "ai-agents",
+      "recommended_scope": "project",
+      "description": "MCP server and tool-interface development guidance.",
+      "url": "https://skills.sh/anthropics/skills/mcp-builder"
+    },
+    {
+      "id": "skill-creator",
+      "source": "anthropics/skills",
+      "skill": "skill-creator",
+      "title": "Skill Creator",
+      "category": "ai-agents",
+      "recommended_scope": "global",
+      "description": "Design and maintain reusable agent skills.",
+      "url": "https://skills.sh/anthropics/skills/skill-creator"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "frontend",
+      "description": "React/web UI, accessibility and search visibility.",
+      "skill_ids": [
+        "impeccable",
+        "vercel-react-best-practices",
+        "accessibility",
+        "seo",
+        "seo-audit"
+      ]
+    },
+    {
+      "id": "backend",
+      "description": "Application architecture and test-driven delivery.",
+      "skill_ids": [
+        "clean-architecture",
+        "test-driven-development"
+      ]
+    },
+    {
+      "id": "mobile",
+      "description": "React Native and Expo app development.",
+      "skill_ids": [
+        "vercel-react-native-skills",
+        "building-native-ui",
+        "expo-cicd-workflows"
+      ]
+    },
+    {
+      "id": "devops",
+      "description": "Delivery pipeline and dependency review.",
+      "skill_ids": [
+        "dependency-audit",
+        "github-actions-efficiency"
+      ]
+    },
+    {
+      "id": "ai-agents",
+      "description": "MCP tooling and authoring agent skills.",
+      "skill_ids": [
+        "mcp-builder",
+        "skill-creator"
+      ]
+    }
+  ]
+}

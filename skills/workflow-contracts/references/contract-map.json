@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "description": "First-party cross-harness contracts for critical workflows. Name parity for all commands is checked separately by scripts/verify.sh.",
+  "commands": {
+    "start-work": "work-completion",
+    "create-pr": "pr-readiness",
+    "release-readiness": "release-assessment",
+    "audit-repo": "repository-audit",
+    "explain-architecture": "architecture-explanation"
+  },
+  "agents": {
+    "code-review": "review-findings",
+    "test-engineer": "test-assessment",
+    "tech-lead": "technical-decision"
+  }
+}

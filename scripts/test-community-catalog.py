@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Catalog contract tests (stdlib only, no network or provider invocation)."""
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "scripts/community-catalog.py"
+spec = importlib.util.spec_from_file_location("cah_community_catalog", SCRIPT)
+assert spec and spec.loader
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def expect_invalid(data: dict, reason: str) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "catalog.json"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        try:
+            module.read_catalog(path)
+        except module.CatalogError:
+            print(f"PASS rejected invalid catalog: {reason}")
+        else:
+            raise AssertionError(f"Accepted invalid catalog: {reason}")
+
+
+def main() -> None:
+    data, skills, profiles = module.read_catalog()
+    assert len(skills) >= 10
+    assert set(profiles) == {"frontend", "backend", "mobile", "devops", "ai-agents"}
+    assert skills["impeccable"]["recommended_scope"] == "global"
+    assert skills["seo"]["recommended_scope"] == "project"
+    assert "impeccable" in profiles["frontend"]["skill_ids"]
+    assert "mcp-builder" in profiles["ai-agents"]["skill_ids"]
+    assert "github-actions-efficiency" in profiles["devops"]["skill_ids"]
+    assert "expo-cicd-workflows" not in profiles["devops"]["skill_ids"]
+    print("PASS catalog schema, first-party exclusions and profile references")
+
+    def invoke(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)
+
+    listing = invoke("catalog")
+    assert listing.returncode == 0 and "skills.sh/pbakaus/impeccable/impeccable" in listing.stdout
+    profiles_output = invoke("profiles")
+    assert profiles_output.returncode == 0 and "backend" in profiles_output.stdout
+
+    plan = invoke("plan", "frontend", "--agent", "claude", "--agent", "codex")
+    assert plan.returncode == 0, plan.stderr
+    assert "cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex" in plan.stdout
+    assert "cah skills add addyosmani/web-quality-skills --skill seo --project --agent claude --agent codex" in plan.stdout
+    override = invoke("plan", "frontend", "--agent", "claude", "--scope", "project")
+    assert override.returncode == 0 and "--skill impeccable --project" in override.stdout
+    assert "--skill impeccable --global" not in override.stdout
+    for invalid in [("plan", "frontend"), ("profile", "missing"), ("catalog", "--global"),
+                    ("plan", "frontend", "--agent", "unknown"), ("plan", "frontend", "--scope", "global")]:
+        result = invoke(*invalid)
+        assert result.returncode != 0, invalid
+    print("PASS read-only commands, explicit agents, scopes, rejection paths")
+
+    invalid = copy.deepcopy(data)
+    invalid["skills"].append(copy.deepcopy(invalid["skills"][0]))
+    expect_invalid(invalid, "duplicate skill")
+    invalid = copy.deepcopy(data)
+    invalid["skills"][0]["url"] = "https://evil.example/skill"
+    expect_invalid(invalid, "untrusted URL")
+    invalid = copy.deepcopy(data)
+    invalid["skills"][0]["recommended_scope"] = "everywhere"
+    expect_invalid(invalid, "invalid scope")
+    invalid = copy.deepcopy(data)
+    invalid["profiles"][0]["skill_ids"].append("nonexistent")
+    expect_invalid(invalid, "missing profile reference")
+    invalid = copy.deepcopy(data)
+    invalid["profiles"][0]["skill_ids"].append(invalid["profiles"][0]["skill_ids"][0])
+    expect_invalid(invalid, "duplicate profile reference")
+    invalid = copy.deepcopy(data)
+    invalid["skills"][0]["skill"] = "workflow-contracts"
+    invalid["skills"][0]["url"] = "https://skills.sh/pbakaus/impeccable/workflow-contracts"
+    expect_invalid(invalid, "first-party collision")
+    print("Community catalog self-tests passed.")
+
+
+if __name__ == "__main__":
+    main()
