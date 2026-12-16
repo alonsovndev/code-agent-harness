@@ -190,28 +190,7 @@ try {
         $body = Get-Content -LiteralPath (Join-Path $manifest $file) -Raw
         $header = '# yaml-language-server: $schema=https://aka.ms/winget-manifest.' + $kind + '.1.12.0.schema.json'
         Assert-Cah ($body.StartsWith($header, [StringComparison]::Ordinal)) "schema header for $kind"
-        Assert-Cah ($body -match '(?m)^ManifestVersion: 1\.12\.0\s*
-    }
-    $hash = (Get-FileHash -LiteralPath (Join-Path $assets 'code-agent-harness-v0.0.2-windows-x64.zip')).Hash
-    Assert-Cah ($installer.Contains($hash)) 'manifest digest matches portable ZIP'
-    Assert-Cah ($installer -notmatch '(?m)^\s*Scope\s*:') 'portable manifest omits unsupported Scope field'
-    $clientAvailable = $false
-    if (Get-Command winget.exe -ErrorAction SilentlyContinue) {
-        try {
-            & winget.exe --version | Out-Host
-            $clientAvailable = $LASTEXITCODE -eq 0
-        } catch { Write-Host 'WinGet executable is not runnable on this runner.' }
-    }
-    if ($clientAvailable) {
-        & winget.exe validate --manifest $manifest
-        Assert-Cah ($LASTEXITCODE -eq 0) 'WinGet manifest validation'
-    } else { Write-Host 'WinGet client not available; catalog/client testing remains a release-owner gate.' }
-} finally {
-    foreach ($name in $envNames) { [Environment]::SetEnvironmentVariable($name, $saved[$name], 'Process') }
-    Remove-Item -LiteralPath $work -Recurse -Force
-}
-exit 0
-) "manifest schema version for $kind"
+        Assert-Cah (($body -split '\r?\n') -ccontains 'ManifestVersion: 1.12.0') "manifest schema version for $kind"
     }
     $hash = (Get-FileHash -LiteralPath (Join-Path $assets 'code-agent-harness-v0.0.2-windows-x64.zip')).Hash
     Assert-Cah ($installer.Contains($hash)) 'manifest digest matches portable ZIP'
