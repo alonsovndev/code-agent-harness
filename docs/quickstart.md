@@ -8,7 +8,9 @@ Install and authenticate your chosen provider CLI separately (for example Claude
 
 ## Step 1 — install the published release
 
-[v0.2.0](https://github.com/alonsovndev/code-agent-harness/releases/tag/v0.2.0) is published. Choose **one** installation method. Homebrew is recommended if you already use it on macOS, Linux or WSL2; the standalone bootstrap also works without Homebrew. Native Windows uses PowerShell; see [WinGet package status](winget.md) for the upcoming native package channel.
+The repository was recreated with a clean commit history while retaining the project name and release numbering. Versions v0.1.0 through v0.3.1 are historical and their original download URLs are no longer available from this repository. The first planned release from this repository is v0.3.2. Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) before installing; use the Homebrew tap only after its formula has been updated to a publicly available release. Existing installations are not automatically removed.
+
+Choose **one** installation method. Homebrew is recommended on macOS, Linux or WSL2 if already installed. Native Windows uses PowerShell; see [WinGet package status](winget.md).
 
 ### Homebrew — macOS / Linux / WSL2
 
@@ -54,7 +56,7 @@ cah doctor
 cah verify
 ~~~
 
-With v0.2.0+, `cah verify` checks the managed tools by default. Use explicit `--harness` flags to inspect a subset or `--all` to inspect every supported tool. Noninteractive installs require explicit tool selection (`--harness` or `--all`; PowerShell `-Harness` or `-All`). For a fixed version pass `--version v0.2.0` or `-Version v0.2.0`. The bootstrap URL follows the moving `main` branch; pinned-tag URLs remain available for reproducibility.
+With v0.2.0+, `cah verify` checks the managed tools by default. Use explicit `--harness` flags to inspect a subset or `--all` to inspect every supported tool. Noninteractive installs require explicit tool selection (`--harness` or `--all`; PowerShell `-Harness` or `-All`). For a fixed version, pass a tag actually published in this repository, such as `--version v0.3.2` or `-Version v0.3.2` once available. The bootstrap URL follows the moving `main` branch; a published tag can be used to pin the script.
 
 **Standalone update:** Starting with v0.2.0, `cah update` refreshes the latest stable release for tools already managed by this installation. `cah status` lists these tools, and `cah verify` checks them by default. Use `cah install --harness NAME` to add a tool, or explicit `--harness` / `--all` to override the update selection. Existing v0.1.0/v0.1.1 users should specify the version and their existing tool selection for the first upgrade. Updates leave PATH alone unless explicitly requested. Discovery uses existing managed links on Unix and the native ownership ledger on Windows; it does not adopt unrelated vendor configurations. If no managed tools are found, specify tools explicitly.
 

@@ -1,6 +1,6 @@
 # Native Windows 11 installation
 
-Code Agent Harness supports native Windows PowerShell and Windows 11 with WSL2 as separate environments. WSL2 can use the [Homebrew package](homebrew.md) or the Linux Bash bootstrap inside WSL, with its own HOME, CLI installations, and configuration. Native Windows uses PowerShell scripts under scripts/windows and Windows user profile paths. Do not use the Unix Bash installer from Git Bash to configure native Windows applications. Homebrew is not a native Windows installer; [WinGet packaging](winget.md) is available in source for the next release; public catalog installation is not available until a release and community manifest approval.
+Code Agent Harness supports native Windows PowerShell and Windows 11 with WSL2 as separate environments. WSL2 can use the [Homebrew package](homebrew.md) or the Linux Bash bootstrap inside WSL, with its own HOME, CLI installations, and configuration. Native Windows uses PowerShell scripts under scripts/windows and Windows user profile paths. Do not use the Unix Bash installer from Git Bash to configure native Windows applications. Homebrew is not a native Windows installer; [WinGet packaging](winget.md) was validated on historical v0.3.1; public catalog installation still requires a new validated release and community manifest approval.
 
 ## Prerequisites
 
@@ -59,7 +59,7 @@ Direct PowerShell installer scripts accept -Harness, -All, -DryRun, while the ca
 
 ## No-clone release installation
 
-[v0.2.0](https://github.com/alonsovndev/code-agent-harness/releases/tag/v0.2.0) is published. Download and run the latest bootstrap (review the downloaded script before executing it if desired). It resolves the latest stable release and checks its archive digest.
+Download and review the bootstrap before executing it. It resolves the latest stable release and checks its archive digest. After the repository recreation, check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) first; historical versions through v0.3.1 are not downloadable from this repository. The first planned new release is v0.3.2.
 
 ~~~powershell
 & { $installer = Join-Path $env:TEMP 'cah-bootstrap.ps1'; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/alonsovndev/code-agent-harness/main/scripts/windows/bootstrap.ps1' -OutFile $installer -UseBasicParsing -ErrorAction Stop; & $installer }
@@ -70,17 +70,17 @@ Use Up/Down to move, Space to toggle, Enter to confirm, A to select/clear all, a
 Retrieve a pinned release's bootstrap script, review it, and run it:
 
 ~~~powershell
-Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/alonsovndev/code-agent-harness/v0.2.0/scripts/windows/bootstrap.ps1' -OutFile '.\cah-bootstrap.ps1'
+Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/alonsovndev/code-agent-harness/v0.3.2/scripts/windows/bootstrap.ps1' -OutFile '.\cah-bootstrap.ps1'
 Get-Content .\cah-bootstrap.ps1
-& .\cah-bootstrap.ps1 -Version v0.2.0 -Harness @('codex','claude')
+& .\cah-bootstrap.ps1 -Version v0.3.2 -Harness @('codex','claude')
 ~~~
 
-The [v0.2.0 release](https://github.com/alonsovndev/code-agent-harness/releases/tag/v0.2.0) is published. The bootstrap verifies SHA-256, validates archive entries, and refuses tar links. A digest hosted next to the archive is not an independent digital signature.
+The pinned v0.3.2 example requires that tag to be published and available. The bootstrap verifies SHA-256, validates archive entries, and refuses tar links. A digest hosted next to the archive is not an independent digital signature.
 
 Starting with v0.2.0, `cah update` refreshes tools already managed in the native ownership ledger. `cah status` lists them and `cah verify` checks them by default. Explicit tool flags remain supported. From v0.1.0 or v0.1.1, upgrade with an explicit version and tool selection:
 
 ~~~powershell
-cah update --version v0.2.0 --harness codex --harness claude
+cah update --version v0.3.2 --harness codex --harness claude
 ~~~
 
 Earlier version directories are retained under %LOCALAPPDATA%\CodeAgentHarness\install\releases. The CLI never chooses a model or moves provider sessions.
