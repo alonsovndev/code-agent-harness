@@ -165,27 +165,25 @@ The repository contains:
 
 ## Optional third-party skills
 
-Use independently installed [skills.sh](https://skills.sh) skills **alongside**, not inside, the first-party harness. For example, install **Impeccable once globally** for multiple frontend projects instead of maintaining a copy in every repository:
+Use independently installed [skills.sh](https://skills.sh) skills **alongside**, not inside, the first-party harness. CAH provides a reference-only catalog and an optional bridge to the separately installed upstream CLI. Community skills are not bundled, endorsed, or automatically installed; they retain their respective licenses.
 
-~~~bash
-npm install -g skills  # requires a supported Node.js runtime (22.20+)
-cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex
-cah skills list --global
-cah skills check  # read-only update check; not a security scan
-~~~
-
-When using a development checkout rather than an installed `cah` command, call `bash ./scripts/community-skills.sh` or the Windows `scripts/windows/community-skills.ps1` with the same arguments. **Nothing is installed automatically** by the harness; adding or updating requires an explicit skill and scope. Third-party skills need source, license, script, permission and audit review. See [Third-party skills and migration](docs/third-party-skills.md).
-
-**Explore curated profiles without installing anything:**
+Explore the catalog and preview suggested installations without downloading skills:
 
 ~~~bash
 cah skills catalog
 cah skills profiles
-cah skills profile frontend
 cah skills plan frontend --agent claude --agent codex
 ~~~
 
-The plan recommends global installations for reusable skills such as Impeccable and project-local installations for skills such as SEO. It **prints commands only**; review each source and run selected commands explicitly from the correct project. On macOS/Linux/WSL2, catalog commands require Python 3 (standard library only); the native Windows implementation uses PowerShell and does not require Python. See [Catalog contribution policy](catalog/README.md).
+For example, preview a global installation of an external UI skill (Impeccable) without invoking the upstream CLI:
+
+~~~bash
+cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex --dry-run
+~~~
+
+Catalog entries are discovery references, not licensing or security approvals. Review the actual upstream source, license, scripts, permissions and audit findings before installing or updating. Choose global or project scope explicitly; a plan prints commands only.
+
+See [Third-party skills and migration](docs/third-party-skills.md) for prerequisites, installation, project scope, updates, and Windows or development-checkout usage. See [Catalog contribution policy](catalog/README.md) for how listings are maintained.
 
 ## Examples worth trying
 
