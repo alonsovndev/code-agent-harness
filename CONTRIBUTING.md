@@ -59,7 +59,7 @@ By submitting a contribution intended for inclusion, you confirm you have the ri
 
 Document exact source/revision, applicable license, notices and changes for any externally derived material. Obtain maintainer review before copying or adapting outside text, prompts, skills, code or artwork. For AI-assisted contributions, review output and disclose material provenance uncertainties; AI assistance does not grant rights to third-party material. Do not copy proprietary or confidential instructions, even if generated or paraphrased using AI.
 
-See [Content provenance](CONTENT_PROVENANCE.md) and [Third-party notices](THIRD_PARTY_NOTICES.md). If rights are unclear, do not merge until resolved. Use [SECURITY.md](SECURITY.md) for security reports and [PRIVACY.md](PRIVACY.md) for data handling.
+See [Content and contribution policy](CONTENT_PROVENANCE.md) and [Third-party notices](THIRD_PARTY_NOTICES.md). If rights are unclear, do not merge until resolved. Use [SECURITY.md](SECURITY.md) for security reports and [PRIVACY.md](PRIVACY.md) for data handling.
 
 ## Never commit
 

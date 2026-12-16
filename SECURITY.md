@@ -16,4 +16,4 @@ Use [GitHub private vulnerability reporting](https://github.com/alonsovndev/code
 - Third-party skills and AI assistants are independently installed and operate under their own trust and permission boundaries. Audit actual version and content before enabling them. A catalog listing or successful audit is not a safety guarantee.
 - Review backup locations, restore tracked configuration before removing the package, and keep sensitive backups local. See the [privacy notice](PRIVACY.md).
 
-See [Content provenance](CONTENT_PROVENANCE.md) for the release-owner compliance gate.
+See [Content and contribution policy](CONTENT_PROVENANCE.md) for release requirements.

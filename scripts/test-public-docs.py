@@ -61,7 +61,7 @@ assert count >= 27, f"expected canonical commands missing: {count}"
 assert f"{count} canonical commands" in readme or f"{count} canonical workflows" in readme, (
     f"README command count is outdated; expected {count} canonical commands/workflows"
 )
-assert "v0.3.2" in readme and "releases/latest" in readme, "repository cutover release guidance missing"
+assert "v0.3.2" in readme and "releases/latest" in readme, "release availability guidance missing"
 for rel in public_pages:
     content = (root / rel).read_text(encoding="utf-8")
     assert not re.search(r"github\.com/alonsovndev/code-agent-harness/releases/(?:tag|download)/v0\.(?:1\.[01]|2\.0|3\.[01])(?:[/\s)\"]|$)", content), f"{rel}: historical release URL is no longer available"
