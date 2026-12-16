@@ -40,11 +40,23 @@ Do not include confidential legacy examples, employer documents, raw diffs or pr
 
 The owner recreated the repository privately, preserved the previous repository privately and chose to continue release numbering. All 355 non-workflow tracked files matched the archived snapshot by blob hash and mode. Three missing workflow files were restored in PR #1; main CI passed (run [49771411481](https://github.com/alonsovndev/code-agent-harness/actions/runs/49771411481)). The owner reports restoring the Homebrew secret. No new release or public visibility change was performed in this cutover review. These technical facts do not resolve rights or ownership questions.
 
+## Owner attestation (2026-12-16)
+
+The repository owner confirmed completion of the ownership and licensing checklist for the current baseline (`f9b2792fdd9fc8bdbc8da103eef999744115cb27`), including:
+
+- Ownership of, or permission to distribute, the project's source code and documentation.
+- Review of employment agreements and applicable intellectual property restrictions.
+- Absence of confidential employer or client material.
+- Respect for applicable third-party licenses and attribution requirements.
+- Authorization to distribute the project publicly under MIT, subject to the remaining release gates.
+
+This records the owner's statements, not independent verification of contractual rights, historical upstream revisions, similarity or trademark clearance. The owner attestation does not certify that every outstanding technical review item below has been completed. Preserve applicable third-party notices and resolve any remaining material rights questions before publication. Tag creation and external catalog submission remain separate approval steps.
+
 ## Owner review before public distribution
 
 The private recreation has occurred; do not publicly distribute the snapshot until these items are resolved. Keep an authorized, access-restricted evidence record of historical source revisions, applicable licenses/notices, previous releases and the review decisions. If retention itself is restricted, consult the rights holder or counsel on lawful handling.
 
-- [ ] Confirm rights under employment/client agreements and obtain any required permission; identify files requiring independent replacement or removal.
+- [x] Owner confirmation of distribution rights and review of applicable employment/client IP restrictions (see owner attestation above).
 - [ ] Compare historical external adaptations against exact upstream revisions and determine what notice or redistribution duties survive for current and prior releases. Keep applicable notices in every relevant distribution.
 - [ ] Complete the outstanding file-by-file review and record decisions for retained content. Do not label unreviewed content independently authored.
 - [ ] Address known forks, clones, prior packages, public history and cached references with affected parties as appropriate. A new root commit does not remove existing copies or resolve prior obligations.
@@ -57,7 +69,7 @@ Keep historical attribution and evidence until their disposition is approved; do
 
 Record actual review outcomes in the release PR. An unchecked item is not approval. Do not submit to a third-party package catalog while material ownership or license questions remain unresolved.
 
-- [ ] Confirm rights to original contributions, including employer/client IP agreements and any required open-source permission. Do not publish confidential internal engineering rules, code or templates.
+- [x] Owner confirmation of rights to original contributions, applicable IP restrictions and absence of confidential employer/client material (see owner attestation above).
 - [ ] Verify historical upstream revisions, licenses, copyright and NOTICE requirements; assess existing public history, forks and prior distributions. Preserve required notices and obtain counsel or permissions if necessary. Do not rewrite history or replace published assets as an assumed legal remedy.
 - [ ] Compare replacement skills, related commands and all five agent adapters with identified upstream material; document provenance and address any retained protected expression. Review remaining release content for other third-party or AI-assisted material.
 - [ ] Confirm availability of the product name, similar names and package identifier. Search public software projects and relevant trademark registers (e.g. [WIPO Global Brand Database](https://www.wipo.int/en/web/global-brand-database) and [USPTO trademark search](https://www.uspto.gov/trademarks/search)); include relevant national registers. A simple web or WinGet search is not trademark clearance.
