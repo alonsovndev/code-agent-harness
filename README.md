@@ -1,6 +1,8 @@
 # Code Agent Harness
 
-**One engineering playbook. Whichever AI coding tool you choose.**
+**Change your AI. Keep your standards.**
+
+One engineering playbook. Whichever AI coding tool you choose.
 
 [![CI](https://github.com/alonsovndev/code-agent-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/alonsovndev/code-agent-harness/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/alonsovndev/code-agent-harness)](https://github.com/alonsovndev/code-agent-harness/releases/latest)
@@ -49,9 +51,36 @@ Copilot exposes equivalent named prompts; Antigravity exposes related first-part
 
 ## Quickstart — install without cloning
 
-Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) for available downloads. The next release is v0.3.2. Use the Homebrew tap only when its formula points to an available release. If a release is unavailable, keep your existing installation or use the documented developer checkout setup.
+Check [latest releases](https://github.com/alonsovndev/code-agent-harness/releases/latest) for available downloads. Use a package manager only when it offers a published release. If the package is unavailable, keep your existing installation or use the standalone release bootstrap or documented developer checkout.
 
-Choose **one** installation method. Homebrew is recommended on macOS, Linux or WSL2 if already installed. Native Windows can use the PowerShell bootstrap; see [WinGet package status](docs/winget.md) for the separately approved community catalog channel.
+Choose **one** installation method. Install and authenticate your chosen coding assistant separately first.
+
+| Platform | Recommended starting point |
+|---|---|
+| Windows 11 (x64) | WinGet when listed in the public catalog; otherwise PowerShell bootstrap |
+| macOS | Homebrew, if installed; otherwise standalone bootstrap |
+| Linux / WSL2 | Homebrew, if installed; otherwise standalone bootstrap inside the Linux environment |
+
+### WinGet — native Windows 11 (x64)
+
+Check whether the package is available in the public community catalog:
+
+~~~powershell
+winget search --id AlonsoVNDev.CodeAgentHarness -e --source winget
+~~~
+
+Only if the exact package is listed, install it and configure your chosen assistants:
+
+~~~powershell
+winget install --id AlonsoVNDev.CodeAgentHarness -e --scope user --source winget
+cah version
+cah setup
+cah status
+cah doctor
+cah verify
+~~~
+
+If the package is not listed, use the native Windows PowerShell bootstrap below. Open a new terminal if the `cah` alias is not visible. For migration, upgrade, uninstall and catalog status, see the [WinGet guide](docs/winget.md). Do not mix installation channels.
 
 ### Homebrew — macOS / Linux / WSL2
 
@@ -97,11 +126,23 @@ cah doctor
 cah verify
 ~~~
 
-With v0.2.0+, `cah verify` checks the managed tools by default. Use explicit `--harness` flags to inspect a subset or `--all` to inspect every supported tool. Noninteractive installs require explicit tool selection (`--harness` or `--all`; PowerShell `-Harness` or `-All`). For a fixed version, pass a tag actually published in this repository, such as `--version v0.3.2` or `-Version v0.3.2` once available. The bootstrap URL follows the moving `main` branch; a published tag can be used to pin the script.
+With v0.2.0+, `cah verify` checks the managed tools by default. Use explicit `--harness` flags to inspect a subset or `--all` to inspect every supported tool. Noninteractive installs require explicit tool selection (`--harness` or `--all`; PowerShell `-Harness` or `-All`). For a fixed version, pass a tag actually published in this repository, using `--version TAG` or `-Version TAG` (replace `TAG` with a published release tag). The bootstrap URL follows the moving `main` branch; a published tag can be used to pin the script.
 
 **Standalone update:** Starting with v0.2.0, `cah update` refreshes the latest stable release for tools already managed by this installation. `cah status` lists these tools, and `cah verify` checks them by default. Use `cah install --harness NAME` to add a tool, or explicit `--harness` / `--all` to override the update selection. Existing v0.1.0/v0.1.1 users should specify the version and their existing tool selection for the first upgrade. Updates leave PATH alone unless explicitly requested. Discovery uses existing managed links on Unix and the native ownership ledger on Windows; it does not adopt unrelated vendor configurations. If no managed tools are found, specify tools explicitly.
 
 **Diagnostics (v0.2.0):** run `cah doctor` for a read-only health report of the installed release, PATH, managed tools, provider executables and configuration. Use `cah doctor --harness codex --verbose` for detailed diagnostics. No repair, network or provider calls are made; see [Troubleshooting](docs/troubleshooting.md).
+
+## Your first workflow
+
+Open an existing application repository with a clean working tree. Launch Claude Code or OpenCode, then enter this example inside the assistant (not your shell):
+
+~~~text
+/start-work Fix the existing task-title validation so whitespace-only titles are rejected. Preserve the documented behavior and add a regression test. Do not push or open a pull request.
+~~~
+
+For Codex CLI, invoke `$start-work` instead. The workflow checks context, sizes the task and may create a branch, implement, run checks and commit locally. Larger work stops for plan approval before editing. Review actual changes and check results; no provider is automatically invoked. For a planning-only run, use `/start-work --plan` with the same context; it writes a local spec without creating a branch or changing application code.
+
+See the [step-by-step quickstart](docs/quickstart.md) and [FAQ](docs/faq.md).
 
 ## Developer checkout (optional)
 
@@ -216,7 +257,8 @@ See [Security and setup](docs/setup-and-replication.md), [Known platform limitat
 | Follow real daily engineering scenarios | [Example workflows](docs/example-workflows.md) |
 | Switch between Claude, Codex, and other tools | [Switching AI tools](docs/switching-ai-tools.md) |
 | Compare all commands and agents | [Harness matrix](docs/harness-matrix.md) |
-| Configure Windows natively | [Windows guide](docs/windows.md) |
+| Configure Windows natively | [Windows guide](docs/windows.md) · [WinGet guide](docs/winget.md) |
+| Understand prerequisites, cost, permissions and uninstall | [FAQ](docs/faq.md) |
 | Troubleshoot installation or skills discovery | [Troubleshooting](docs/troubleshooting.md) |
 | Find and plan community skills | [Catalog and profiles](catalog/README.md) |
 | Manage third-party skills safely | [Third-party skills and migration](docs/third-party-skills.md) |
