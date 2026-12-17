@@ -1,11 +1,17 @@
 # Native Windows — WinGet distribution
 
-The project provides a user-scoped x64 portable ZIP and WinGet manifests. Validate each release with WinGet's security checks enabled before submitting to the community catalog. **The package is not yet in the public WinGet catalog.** Use the [PowerShell bootstrap](windows.md) for available standalone releases until Microsoft accepts the manifest. Native ARM64 and x86 packages are not provided; WSL2 can use Homebrew instead.
+The project provides a user-scoped x64 portable ZIP and WinGet manifests. Validate each release with WinGet's security checks enabled before submitting to the community catalog. Public installation requires catalog approval and indexing. The [initial catalog submission](https://github.com/microsoft/winget-pkgs/pull/508730) tracks approval; use the [PowerShell bootstrap](windows.md) if the exact package is not yet listed. Native ARM64 and x86 packages are not provided; WSL2 can use Homebrew instead.
 
-## Expected public installation (after catalog approval)
+## Public installation (when available)
 
 ~~~powershell
-winget install --id AlonsoVNDev.CodeAgentHarness -e --scope user
+winget search --id AlonsoVNDev.CodeAgentHarness -e --source winget
+~~~
+
+Continue only if the exact package is listed:
+
+~~~powershell
+winget install --id AlonsoVNDev.CodeAgentHarness -e --scope user --source winget
 cah version
 cah setup
 cah status

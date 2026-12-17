@@ -4,13 +4,15 @@ Use these materials to share **what actually exists**, avoiding claims about syn
 
 ## Short positioning
 
-**Code Agent Harness: one reusable engineering playbook across Claude Code, Codex CLI, OpenCode, GitHub Copilot CLI and Antigravity.**
+**Change your AI. Keep your standards.**
+
+Code Agent Harness: one reusable engineering playbook across Claude Code, Codex CLI, OpenCode, GitHub Copilot CLI and Antigravity. Less repetitive prompting, more consistent engineering.
 
 It standardizes first-party instructions, skills, agent definitions, 27 workflow commands, and reporting expectations. Engineers select one tool at a time. Handoffs are explicit and human-controlled.
 
-## GitHub About metadata (currently unset)
+## GitHub About metadata
 
-The repository currently has no GitHub About description, homepage or topics. The maintainer should set these manually in **GitHub → repository → About → gear icon** before promoting the link:
+Before promoting the link, review these suggested values in **GitHub → repository → About → gear icon**:
 
 - **Description:** `Reusable engineering workflows, first-party skills, agents and commands across Claude Code, Codex, OpenCode, Copilot and Antigravity.`
 - **Website:** https://alonsovndev.com
@@ -20,39 +22,23 @@ Do not claim the metadata is already updated until its repository page reflects 
 
 ## Suggested LinkedIn post (English)
 
-I switch between AI coding tools regularly. The hard part isn't only changing models—it's keeping my engineering standards consistent.
+Introducing **Code Agent Harness — Change your AI. Keep your standards.**
 
-So I built **Code Agent Harness**, an open-source toolkit with shared rules, first-party skills, specialist agents, and 27 workflows across Claude Code, Codex, OpenCode, Copilot and Antigravity.
+Why should our engineering standards change every time we switch AI coding tools?
 
-Some examples: resume unfinished work, analyze change impact, verify a feature, review a PR, debug CI and hand off context when changing tools.
+I built Code Agent Harness, a free, open-source toolkit for reusable engineering instructions, first-party skills, specialist agents and 27 engineering workflows.
 
-It doesn't automatically orchestrate multiple AI models. You choose the tool; the harness keeps the workflow understandable and reviewable.
+It supports Claude Code, Codex CLI, OpenCode, GitHub Copilot CLI and Antigravity, with provider-specific workflow entry points. It runs on Windows, macOS, Linux and WSL2.
 
-✅ macOS / Linux / WSL2 / Windows
-✅ Open source, MIT
-✅ First-party content only
+Try `/start-work` in Claude Code or OpenCode to go from a scoped requirement to implementation and verification. Use `$start-work` in Codex CLI. Review the actual results and keep decisions and approvals in human hands.
 
-Repo: https://github.com/alonsovndev/code-agent-harness
+It is not another AI subscription or automatic orchestration platform. You choose your assistant; the harness supplies a reusable engineering playbook.
 
-I'd value feedback from engineers working across multiple coding assistants: what workflow should be standardized next?
+Get started: https://github.com/alonsovndev/code-agent-harness
+
+Open source under MIT. I would love feedback from fellow engineers: which workflow would you standardize next?
 
 #SoftwareEngineering #AICoding #DeveloperTools #OpenSource
-
-## Suggested LinkedIn post (Spanish)
-
-Uso diferentes asistentes de IA para programar, pero quiero mantener los mismos estándares de ingeniería al cambiar de herramienta.
-
-Por eso desarrollé **Code Agent Harness**, un proyecto open source que reúne instrucciones, skills originales, agentes especializados y 27 workflows para Claude Code, Codex, OpenCode, Copilot y Antigravity.
-
-No ejecuta varios modelos automáticamente: yo elijo la herramienta y el harness me ayuda a mantener procesos de desarrollo, revisión y verificación consistentes.
-
-Compatible con macOS, Linux, WSL2 y Windows. Licencia MIT.
-
-Código y documentación: https://github.com/alonsovndev/code-agent-harness
-
-¿Qué workflow te gustaría estandarizar entre tus asistentes de programación?
-
-#IngenieriaDeSoftware #InteligenciaArtificial #OpenSource
 
 ## Suggested short post (English)
 
@@ -64,7 +50,21 @@ I built Code Agent Harness to reuse my workflows, skills and agent instructions 
 
 https://github.com/alonsovndev/code-agent-harness
 
-## Video plan (vertical 9:16)
+## YouTube walkthrough (landscape 16:9)
+
+Use Spanish narration and English slides, terminal commands and technical prompts. Target five to six minutes: problem, product overview, installation, practical demonstration, manual switching between tools, benefits and invitation to contribute.
+
+For the main demonstration, use a disposable task API repository with an existing validation rule, a clean working tree and tests. Install and authenticate OpenCode separately, configure it with the harness, restart it and open the sample project.
+
+~~~text
+/start-work Fix the existing task-title validation so whitespace-only titles are rejected. Preserve the documented behavior and add a regression test. Do not push or open a pull request.
+~~~
+
+Show the real preflight, scope decision, branch, implementation, regression test and verification results. The workflow may commit locally; inspect the committed diff. If it stops for plan approval, show that honestly and continue only after reviewing the plan. Never invent results or imply guaranteed approval enforcement. See the [quickstart](quickstart.md).
+
+Show WinGet installation only after the exact public package is listed by `winget search --id AlonsoVNDev.CodeAgentHarness -e --source winget`. Otherwise demonstrate the PowerShell bootstrap and explain catalog availability. Show Homebrew on macOS/Linux/WSL2 and link to the standalone alternative. Keep the published video link out of the README until it exists.
+
+## Short video plan (vertical 9:16)
 
 Produce a **~66-second caption-led overview** with the following factual progression:
 
@@ -72,11 +72,11 @@ Produce a **~66-second caption-led overview** with the following factual progres
 2. Product: Code Agent Harness — one engineering playbook.
 3. Supported tools: Claude Code, Codex, OpenCode, Copilot, Antigravity.
 4. How it works: instructions, skills, agents, commands, shared contracts.
-5. Practical commands: resume-work, impact-analysis, verify-changes, review-pr, handoff-work.
+5. Practical commands: start-work, verify-changes and handoff-work.
 6. Safety: humans switch tools; no copied credentials or automatic orchestration.
 7. CTA: open source, MIT, GitHub repository.
 
-Avoid unsupported live-command demos, invented terminal outputs, performance claims and fake star counts. For a Homebrew installation demo, use the published v0.2.0+ package on a clean test environment:
+Avoid untested live-command claims, invented terminal outputs, performance claims and fake star counts. For a Homebrew installation demo, use the published v0.2.0+ package on a clean test environment:
 
 ~~~bash
 brew install alonsovndev/tap/code-agent-harness
