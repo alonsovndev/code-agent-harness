@@ -29,12 +29,12 @@ Detection rules:
 - `main` is the only long-running branch. It is always releasable.
 - Working branches are `<type>/<short-desc>` with `<type>` matching the commit types in `git-commit` (including `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `perf`, `style`, `build`, `ci`, `revert`) or `hotfix` for urgent production fixes. Follow established project naming rules when different; existing `feature/` and other named working branches remain valid and must not be renamed automatically. `<short-desc>` is kebab-case; a ticket may prefix it: `<type>/<ticket>-<short-desc>`.
 - Every working branch branches from fresh `main` and targets `main`.
-- PRs are squash-merged; retain local and remote head branches until the user manually deletes them.
+- PRs are squash-merged by default. Start a fresh working branch after merge; follow the owning repository's cleanup policy.
 - Production releases are tags `vX.Y.Z` created on `main`.
 
 ## Safety Rules
 
-- Branch deletion is user-only. Never delete local or remote branches, enable automatic head-branch deletion, or pass a branch-deletion option to a merge command. Report existing automatic deletion settings when known; do not change repository settings without explicit approval.
+- Never manually delete local or remote branches or use merge-time deletion flags in agent workflows. Respect repository-admin-configured automatic deletion of merged head branches; do not change repository settings without explicit administrator approval. After a squash merge, start new work on a fresh branch from updated `main`.
 
 - Never stage or commit on `main`, `master`, or a detached HEAD. Check the branch first, then create or switch to any named working branch before making a commit.
 - Never push commits on `main`, `master`, or a detached HEAD — not even with explicit approval. Push only from a named working branch (`feat/*`, `fix/*`, `refactor/*`, `chore/*`, `docs/*`, `test/*`, `perf/*`, `style/*`, `build/*`, `ci/*`, `revert/*`, `hotfix/*`, or another named branch), and only when the user explicitly asks or the create-PR flow has been invoked — that invocation pre-approves committing the current changes, pushing the working branch, and creating the PR. If a protected branch needs a push, do the local step and give the user the exact command to run.
@@ -173,7 +173,7 @@ Do not tag an unreleased commit unless the user confirms it is safe.
 
 ## After a PR Merges
 
-Keep the local and remote head branches. Fast-forward local `main` only through the approved sync workflow. If the user wants cleanup, they decide when to delete branches manually after verifying the merged PR and checking for later commits. Squash merges can leave branch commits outside the ancestry of `main`; never assume deletion is safe.
+Do not manually delete local or remote head branches. A hosting provider may remove a merged remote head branch according to administrator-configured policy; that is not an agent-initiated deletion. Fast-forward local `main` only through the approved sync workflow and create a fresh branch for new work. Before user-managed cleanup, verify the merged PR and check for later commits. Squash merges can leave branch commits outside the ancestry of `main`; never assume deletion is safe.
 
 ## Final Response
 
