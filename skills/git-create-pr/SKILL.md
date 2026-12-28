@@ -20,7 +20,7 @@ Create safe, review-ready GitHub pull requests from the current repository state
 
 ## Safety Rules
 
-- Retain local and remote head branches after a PR merges. Branch deletion is manual and user-only; never enable automatic deletion or pass a delete-branch flag.
+- Never manually delete local or remote branches or use merge-time deletion flags in agent workflows. Respect repository-admin-configured automatic deletion of merged head branches; do not change repository settings without explicit administrator approval. After a squash merge, start new work on a fresh branch from updated `main`.
 
 - The create-pr invocation itself pre-approves: committing the current changes (with logical splits), pushing the working branch, and creating the PR. Do not ask for approval again inside this flow.
 - Outside this flow, never create a PR from `main` or `master` unless the user explicitly confirms this is intentional.
