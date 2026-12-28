@@ -34,7 +34,7 @@ Detect repository topology:
 
 - Fork mode: `origin` is the engineer fork and `upstream` is the organization repository.
 - Direct mode: `origin` is the organization repository and there is no `upstream`.
-- Branch deletion is manual and user-only. Retain local and remote branches after merge; never enable automatic branch deletion or use merge-time deletion flags.
+- Never manually delete local or remote branches or use merge-time deletion flags in agent workflows. Respect repository-admin-configured automatic deletion of merged head branches; do not change repository settings without explicit administrator approval. After a squash merge, start new work on a fresh branch from updated `main`.
 - All PRs (`feat/*`, `fix/*`, `refactor/*`, `chore/*`, `hotfix/*`, or other working branches) target `main` and are squash-merged.
 
 For branch PR creation, inspect included changes:
