@@ -22,6 +22,6 @@ Required behavior:
 - Push the working branch and create the PR. If an existing PR is found, follow the skill's existing-PR flow rather than create a duplicate.
 - Refuse to start on `main`, `master`, or a detached HEAD; tell the user to run start-work first.
 - Push only from a named working branch (`feat/*`, `fix/*`, `refactor/*`, `chore/*`, `hotfix/*`, or another named branch) — never push a protected branch.
-- Retain local and remote branches; branch deletion is manual and user-only. Still gated: force-push, PR edits, comments, and merges require explicit approval.
+- Never manually delete local or remote branches or use merge-time deletion flags in agent workflows. Respect repository-admin-configured automatic deletion of merged head branches; do not change repository settings without explicit administrator approval. After a squash merge, start new work on a fresh branch from updated `main`. Still gated: force-push, PR edits, comments, and merges require explicit approval.
 - Report the result: PR created or not (never claim success unless the command succeeded), PR URL, title, base ← head, verification status, and a one-line change summary; list commit subjects only when there is more than one commit.
 - If `gh` is unavailable, provide a compare URL plus PR title/body.
