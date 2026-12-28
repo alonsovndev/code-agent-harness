@@ -26,7 +26,7 @@ These baseline rules apply to every project. Do not apply stack-specific archite
 ## Git and Version Control
 
 - Use Conventional Commits by default and name new working branches by change type, following `git-commit` and `git-repo-flow`. Respect explicit project conventions; never rename existing branches automatically.
-- Branch deletion is manual and user-only. Retain local and remote branches after merge; never delete branches, use merge-time deletion flags, or enable automatic branch deletion.
+- Never manually delete local or remote branches or use merge-time deletion flags in agent workflows. Respect repository-admin-configured automatic deletion of merged head branches; do not change repository settings without explicit administrator approval. After a squash merge, start new work on a fresh branch from updated `main`.
 
 - Before the first implementation edit for a multi-step feature, significant fix, or substantial refactor, check the branch and working tree. Use a dedicated working branch: reuse one already dedicated to the same initiative, or create a new `feat/`, `fix/`, `refactor/`, `chore/`, or other appropriate working branch following `git-repo-flow`. If the working tree is dirty, stop and ask before switching or creating a branch. Planning and read-only exploration may precede this check; small isolated edits do not require a new branch.
 - Remote synchronization requires prior authorization. Without it, create the branch from the locally available `main` and report that its freshness is unverified; if local `main` is unavailable or unsafe to use, stop and ask.
