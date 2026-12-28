@@ -224,7 +224,7 @@ cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --a
 
 Catalog entries are discovery references, not licensing or security approvals. Review the actual upstream source, license, scripts, permissions and audit findings before installing or updating. Choose global or project scope explicitly; a plan prints commands only.
 
-See [Third-party skills and migration](docs/third-party-skills.md) for prerequisites, installation, project scope, updates, and Windows or development-checkout usage. See [Catalog contribution policy](catalog/README.md) for how listings are maintained.
+See [Third-party skills and migration](docs/third-party-skills.md) for prerequisites, installation, project scope, updates, and Windows or development-checkout usage. The [community skills usage guide](docs/community-skills-usage.md) includes practical prompts and examples of combining skills with CAH workflows. See [Catalog contribution policy](catalog/README.md) for how listings are maintained.
 
 ## Examples worth trying
 
@@ -261,6 +261,7 @@ See [Security and setup](docs/setup-and-replication.md), [Known platform limitat
 | Understand prerequisites, cost, permissions and uninstall | [FAQ](docs/faq.md) |
 | Troubleshoot installation or skills discovery | [Troubleshooting](docs/troubleshooting.md) |
 | Find and plan community skills | [Catalog and profiles](catalog/README.md) |
+| Use community skills in daily work | [Community skills usage guide](docs/community-skills-usage.md) |
 | Manage third-party skills safely | [Third-party skills and migration](docs/third-party-skills.md) |
 | Prepare a versioned release | [Release guide](docs/releasing.md) |
 | Share the project with colleagues | [Social launch kit](docs/social-launch-kit.md) |
