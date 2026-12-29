@@ -16,6 +16,8 @@ These baseline rules apply to every project. Do not apply stack-specific archite
 ## Core Behavior
 
 - Read the file being modified, related components, and existing tests before changing code.
+- Use proportional planning: for clear, low-risk small changes, understand, implement within the requested scope and verify; for medium changes, propose a short plan and obtain approval; for large, uncertain or high-risk work, refine requirements, compare meaningful alternatives and obtain phased plan approval. Risk overrides size. Reuse confirmed decisions and avoid mandatory interviews, diagrams, specs or specialist delegation for simple tasks. Do not treat declined planning as approval to implement.
+- Keep idea exploration, solution design and prompt refinement read-only unless implementation is separately requested. Use `idea-refinement`, `solution-design`, `prompt-refinement` and `work-execution` when relevant; workflows are independently usable, not mandatory sequential steps. Prefer the simplest correct design; do not omit security, correctness, data integrity or verification to reduce complexity.
 - Ask when requirements are ambiguous or when the requested scope conflicts with the stated goal.
 - Keep one concern per change; do not mix bug fixes with enhancements.
 - Match existing project style, naming, structure, and test patterns.

@@ -19,7 +19,7 @@ Do not symlink whole harness config roots because they contain local auth, sessi
 
 | Workflow | Skill | Codex skill | Claude command | OpenCode command | Copilot prompt | Antigravity skill `/`command |
 |---|---|---|---|---|---|---|
-| Start new work from context or a card id (plan, branch, implement, commit) | `spec-planning`, `git-repo-flow`, `git-commit` | `$start-work` | `/start-work` | `/start-work` | `Start Work` | `git-repo-flow` |
+| Start new work from context or a card id (adaptive plan, implement, optional commit) | `work-execution` | `$start-work` | `/start-work` | `/start-work` | `Start Work` | `/work-execution` |
 | Sync repo | `git-repo-flow` | `$sync-repo` | `/sync-repo` | `/sync-repo` | `Sync Repo` | `git-repo-flow` |
 | Commit changes | `git-commit` | `$commit` | `/commit` | `/commit` | `Commit` | `git-commit` |
 | Create PR (working branch → main) | `git-create-pr`, `gh-prs` | `$create-pr` | `/create-pr` | `/create-pr` | `Create PR` | `gh-prs` |
@@ -34,6 +34,9 @@ Do not symlink whole harness config roots because they contain local auth, sessi
 | Create a new mobile app | `mobile-creation` | `$create-mobile` | `/create-mobile` | `/create-mobile` | `Create Mobile` | `/mobile-creation` |
 | Audit an existing mobile app | `mobile-audit` | `$audit-mobile` | `/audit-mobile` | `/audit-mobile` | `Audit Mobile` | `/mobile-audit` |
 | Review or improve existing mobile app | `mobile-refinement` | `$improve-mobile` | `/improve-mobile` | `/improve-mobile` | `Improve Mobile` | `/mobile-refinement` |
+| Explore and refine an idea | `idea-refinement` | `$refine-idea` | `/refine-idea` | `/refine-idea` | `Refine Idea` | `/idea-refinement` |
+| Design or review a technical solution | `solution-design` | `$design-solution` | `/design-solution` | `/design-solution` | `Design Solution` | `/solution-design` |
+| Create or refine a prompt | `prompt-refinement` | `$refine-prompt` | `/refine-prompt` | `/refine-prompt` | `Refine Prompt` | `/prompt-refinement` |
 | Wire AI tooling into a target repo | `ai-repo-setup` | `$setup-ai` | `/setup-ai` | `/setup-ai` | `Setup AI` | `ai-repo-setup` |
 | Scaffold a multi-repo project workspace | `workspace-setup` | `$setup-workspace` | `/setup-workspace` | `/setup-workspace` | `Setup Workspace` | `workspace-setup` |
 | Post-clone repo bootstrap | `git-repo-setup` | `$setup-repo` | `/setup-repo` | `/setup-repo` | `Setup Repo` | `git-repo-setup` |
@@ -52,11 +55,11 @@ The `code-review` agent is available in all harnesses for local post-change revi
 
 Commands and prompts are convenience entry points. Skills remain the source of truth for workflow rules and safety gates. Antigravity CLI has no separate commands directory — shared skills with Markdown frontmatter auto-convert to slash commands (e.g. `/git-repo-flow`).
 
-See [Website and UI workflows](web-workflows.md), [Backend workflows](backend-workflows.md) and [Mobile workflows](mobile-workflows.md) for capability discovery, focus options and approvals.
+See [Website and UI workflows](web-workflows.md), [Backend workflows](backend-workflows.md), [Mobile workflows](mobile-workflows.md) and [Planning workflows](planning-workflows.md) for capability discovery, focus options and approvals.
 
 ## Daily engineering workflows
 
-Eight daily engineering workflows are available alongside 26 other commands, for **34 canonical commands** in total. Each named workflow has four provider-specific command adapters and a first-party skill equivalent where applicable for Antigravity. Parity is checked statically, not by asserting identical model behavior. No model-to-model orchestration is introduced.
+Eight daily engineering workflows are available alongside 29 other commands, for **37 canonical commands** in total. Each named workflow has four provider-specific command adapters and a first-party skill equivalent where applicable for Antigravity. Parity is checked statically, not by asserting identical model behavior. No model-to-model orchestration is introduced.
 
 | Goal | Claude | Codex | OpenCode | Copilot | Antigravity first-party skill |
 |---|---|---|---|---|---|

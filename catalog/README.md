@@ -5,7 +5,7 @@ This folder is **reference metadata**, not a vendored skills library. No third-p
 `community-skills.json` has a versioned schema and two collections:
 
 - `skills`: stable local IDs, explicit upstream `owner/repo`, exact skill name, skills.sh URL, category, description and **recommended installation scope** (`global` or `project`).
-- `profiles`: lists of skill IDs grouped by workflow: **frontend**, **backend**, **mobile**, **devops**, and **ai-agents**.
+- `profiles`: lists of skill IDs grouped by workflow: **frontend**, **backend**, **mobile**, **devops**, **ai-agents**, and **planning**.
 
 All entries are **unverified for legal/compliance/security purposes**. `verified_listing_date` means that the skill's listing/identifier was publicly discoverable on that date, not that any specific version was downloaded, installed, reviewed or approved.
 
@@ -39,3 +39,5 @@ A listing in this file is **not** a security endorsement, license clearance, or 
 No installation, downloading or auditing occurs during `cah install` or when running `cah skills plan`. Preview a selected printed command by appending `--dry-run`; this previews the delegated invocation, not a security audit. Only after reviewing the actual upstream content, license and intended scope, execute the chosen command explicitly and review the upstream audit findings. See [Third-party skills guide](../docs/third-party-skills.md).
 
 The [mobile installation recommendations](../docs/mobile-workflows.md#recommended-community-skills) distinguish reusable React Native guidance from project-scoped Expo framework and conditional service guidance.
+
+See the [planning installation recommendations](../docs/planning-workflows.md#recommended-community-skills) for optional idea discovery, prompt refinement and consequential architecture decisions.

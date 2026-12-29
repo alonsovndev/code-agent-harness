@@ -21,7 +21,7 @@ Use this **first-party, platform-neutral** contract for matching workflows when 
 
 ## start-work — work-completion
 
-**Required behavior:** Accept pasted requirements or a ticket id only when its contents can be read; classify work; plan large changes for approval; create a safe working branch for implementation; run checks; commit if authorized by the start-work workflow; do not push/create a PR automatically. `--plan` stops after producing a local spec and must not branch, edit production code, or commit.
+**Required behavior:** Use `work-execution` as the source of truth. Accept pasted requirements or a ticket id only when its contents can be read with authorization. Scale planning by complexity and risk; no extra plan approval for clear small low-risk implementation requests, short plan approval for medium work, phased plan approval for large/high-risk work. Do not bypass a declined plan. Reuse a safe working branch or create one if required; no remote synchronization without authorization. Run checks; do not stage or commit unless explicitly requested (including `--commit`), and honor `--no-commit`. Never push/create a PR automatically. `--plan` stops after planning (local spec after confirmation or inline if read-only); no branch, production code edits or commits, even with conflicting arguments.
 
 **Required output:**
 

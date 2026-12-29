@@ -232,6 +232,36 @@
       "recommended_scope": "project",
       "description": "Platform-specific native modules and configuration.",
       "url": "https://skills.sh/expo/skills/expo-module"
+    },
+    {
+      "id": "brainstorming",
+      "source": "obra/superpowers",
+      "skill": "brainstorming",
+      "title": "Brainstorming",
+      "category": "planning",
+      "recommended_scope": "global",
+      "description": "Explore ideas and validate scope; do not execute automatic spec-writing or implementation steps.",
+      "url": "https://skills.sh/obra/superpowers/brainstorming"
+    },
+    {
+      "id": "prompt-engineering-patterns",
+      "source": "wshobson/agents",
+      "skill": "prompt-engineering-patterns",
+      "title": "Prompt Engineering Patterns",
+      "category": "planning",
+      "recommended_scope": "global",
+      "description": "Prompt structure, examples, output contracts and evaluation design; no live model calls without approval.",
+      "url": "https://skills.sh/wshobson/agents/prompt-engineering-patterns"
+    },
+    {
+      "id": "architecture-decision-records",
+      "source": "wshobson/agents",
+      "skill": "architecture-decision-records",
+      "title": "Architecture Decision Records",
+      "category": "planning",
+      "recommended_scope": "project",
+      "description": "Document significant technical alternatives, decisions and tradeoffs; no mandatory ADR for small changes.",
+      "url": "https://skills.sh/wshobson/agents/architecture-decision-records"
     }
   ],
   "profiles": [
@@ -286,6 +316,15 @@
       "skill_ids": [
         "mcp-builder",
         "skill-creator"
+      ]
+    },
+    {
+      "id": "planning",
+      "description": "Optional discovery, prompt engineering and consequential technical decision guidance.",
+      "skill_ids": [
+        "brainstorming",
+        "prompt-engineering-patterns",
+        "architecture-decision-records"
       ]
     }
   ]

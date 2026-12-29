@@ -33,7 +33,7 @@ def expect_invalid(data: dict, reason: str) -> None:
 def main() -> None:
     data, skills, profiles = module.read_catalog()
     assert len(skills) >= 10
-    assert set(profiles) == {"frontend", "backend", "mobile", "devops", "ai-agents"}
+    assert set(profiles) == {"frontend", "backend", "mobile", "devops", "ai-agents", "planning"}
     assert skills["impeccable"]["recommended_scope"] == "global"
     assert skills["seo"]["recommended_scope"] == "project"
     assert "impeccable" in profiles["frontend"]["skill_ids"]
@@ -95,6 +95,20 @@ def main() -> None:
     for skill in mobile_ids:
         assert skill in (ROOT / "docs/mobile-workflows.md").read_text(encoding="utf-8")
     print("PASS mobile catalog references, project scopes and read-only plan")
+    planning_plan = invoke("plan", "planning", "--agent", "claude", "--agent", "codex")
+    assert planning_plan.returncode == 0, planning_plan.stderr
+    planning_ids = ["brainstorming", "prompt-engineering-patterns", "architecture-decision-records"]
+    assert profiles["planning"]["skill_ids"] == planning_ids
+    expected = [
+        "cah skills add obra/superpowers --skill brainstorming --global --agent claude --agent codex",
+        "cah skills add wshobson/agents --skill prompt-engineering-patterns --global --agent claude --agent codex",
+        "cah skills add wshobson/agents --skill architecture-decision-records --project --agent claude --agent codex",
+    ]
+    commands = [line.strip() for line in planning_plan.stdout.splitlines() if line.startswith("  cah skills add")]
+    assert commands == expected
+    for skill in planning_ids:
+        assert skill in (ROOT / "docs/planning-workflows.md").read_text(encoding="utf-8")
+    print("PASS planning catalog references, scopes and read-only plan")
     print("PASS read-only commands, explicit agents, scopes, rejection paths")
 
     invalid = copy.deepcopy(data)

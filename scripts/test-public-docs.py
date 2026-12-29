@@ -30,6 +30,7 @@ public_pages = [
     "docs/web-workflows.md",
     "docs/backend-workflows.md",
     "docs/mobile-workflows.md",
+    "docs/planning-workflows.md",
     "docs/example-workflows.md",
     "docs/social-launch-kit.md",
 ]
