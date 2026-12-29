@@ -2,7 +2,7 @@
 
 ## What is Code Agent Harness?
 
-An open-source, first-party configuration toolkit for reusable engineering instructions, skills, specialist agents and 31 workflow entry points across supported AI coding assistants. It is not an AI model, provider router, or automatic multi-provider orchestration service.
+An open-source, first-party configuration toolkit for reusable engineering instructions, skills, specialist agents and 34 workflow entry points across supported AI coding assistants. It is not an AI model, provider router, or automatic multi-provider orchestration service.
 
 ## Is it free? Do I need another subscription?
 

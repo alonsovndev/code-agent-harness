@@ -8,7 +8,7 @@ Use these materials to share **what actually exists**, avoiding claims about syn
 
 Code Agent Harness: one reusable engineering playbook across Claude Code, Codex CLI, OpenCode, GitHub Copilot CLI and Antigravity. Less repetitive prompting, more consistent engineering.
 
-It standardizes first-party instructions, skills, agent definitions, 31 workflow entry points, and reporting expectations. Engineers select one tool at a time. Handoffs are explicit and human-controlled.
+It standardizes first-party instructions, skills, agent definitions, 34 workflow entry points, and reporting expectations. Engineers select one tool at a time. Handoffs are explicit and human-controlled.
 
 ## GitHub About metadata
 
@@ -26,7 +26,7 @@ Introducing **Code Agent Harness — Change your AI. Keep your standards.**
 
 Why should our engineering standards change every time we switch AI coding tools?
 
-I built Code Agent Harness, a free, open-source toolkit for reusable engineering instructions, first-party skills, specialist agents and 31 workflow entry points.
+I built Code Agent Harness, a free, open-source toolkit for reusable engineering instructions, first-party skills, specialist agents and 34 workflow entry points.
 
 It supports Claude Code, Codex CLI, OpenCode, GitHub Copilot CLI and Antigravity, with provider-specific workflow entry points. It runs on Windows, macOS, Linux and WSL2.
 
@@ -46,7 +46,7 @@ Different AI coding tools. Same engineering playbook.
 
 I built Code Agent Harness to reuse my workflows, skills and agent instructions across Claude Code, Codex and more.
 
-31 commands · 5 CLIs · first-party-only · open source.
+34 commands · 5 CLIs · first-party-only · open source.
 
 https://github.com/alonsovndev/code-agent-harness
 
