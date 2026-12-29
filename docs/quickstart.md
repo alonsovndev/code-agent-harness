@@ -127,4 +127,4 @@ Ask it to reconcile the actual branch and changes with the handoff before contin
 - Review-only workflows should not change your repository. Working flows such as `start-work` and `generate-tests` have different scopes; read command docs first.
 - The archive checksum is not an independent digital signature.
 
-For all 28 commands and provider entry points, see [Harness matrix](harness-matrix.md). For Windows, see [Native Windows guide](windows.md). For common setup and usage questions, see [FAQ](faq.md).
+For all 31 commands and provider entry points, see [Harness matrix](harness-matrix.md). For Windows, see [Native Windows guide](windows.md). For common setup and usage questions, see [FAQ](faq.md).

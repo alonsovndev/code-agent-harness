@@ -8,7 +8,9 @@ Routes work to the appropriate domain subagent. Prefer one primary subagent at a
 |---|---|---|---|
 | **Frontend UI** | React web components, hooks, state, AntD usage, type safety, accessibility | `react-ui` | `react-vite-antd`, `component-design`, `state-management` |
 | **Mobile App** | React Native, Expo/native builds, device UX, offline persistence, sync | `react-native` | `react-native-expo`, `test-strategy`, `state-management` |
-| **Backend Services** | FastAPI routes, use cases, domain logic, DI wiring, layer placement | `python-api` | `python-fastapi-ddd`, `clean-architecture-ddd`, `api-design` |
+| **Python Backend** | FastAPI routes, use cases, domain logic, DI wiring, layer placement | `python-api` | `python-fastapi-ddd`, `clean-architecture-ddd`, `api-design` |
+| **Java Backend** | Spring Boot controllers, use cases, DI, persistence boundaries, JVM services | Current assistant; `clean-architecture` for scoped review | `java-spring-boot`, `clean-architecture-ddd`, `api-design` when applicable |
+| **Other Backend Services** | Backend work in other stacks or non-HTTP services | Current assistant; `tech-lead` for planning when needed | Project conventions, `programming-principles`, `test-strategy` |
 | **Agent Systems** | MCP tool contracts, delegated workers, job state, multi-project routing and sandbox policies | `agent-systems` | `agent-systems-design`, `secure-code-generation`, `quality-gates` |
 | **Database** | Schema design, SQL, migrations, indexing, ORM models, repository persistence | `postgresql` | `relational-db-orm`, `database-design` |
 | **Infrastructure** | Terraform/OpenTofu modules, providers, state, IAM, CI/CD workflow | `terraform` | `terraform` |

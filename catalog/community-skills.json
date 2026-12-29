@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_listing_date": "2026-12-13",
+  "verified_listing_date": "2026-12-28",
   "disclaimer": "Discovery references only. Listings, licenses, code and security must be reviewed before each installation. No third-party content is bundled or endorsed.",
   "skills": [
     {
@@ -52,6 +52,36 @@
       "recommended_scope": "project",
       "description": "Focused audits for sites where search discoverability matters.",
       "url": "https://skills.sh/coreyhaines31/marketingskills/seo-audit"
+    },
+    {
+      "id": "supabase-postgres-best-practices",
+      "source": "supabase/agent-skills",
+      "skill": "supabase-postgres-best-practices",
+      "title": "Postgres Best Practices",
+      "category": "backend",
+      "recommended_scope": "global",
+      "description": "PostgreSQL query, index, schema, migration, concurrency and connection-pooling guidance, including databases hosted outside Supabase.",
+      "url": "https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices"
+    },
+    {
+      "id": "systematic-debugging",
+      "source": "obra/superpowers",
+      "skill": "systematic-debugging",
+      "title": "Systematic Debugging",
+      "category": "backend",
+      "recommended_scope": "global",
+      "description": "Root-cause investigation, reproduction and regression diagnosis; respect read-only scope and redact sensitive diagnostic data.",
+      "url": "https://skills.sh/obra/superpowers/systematic-debugging"
+    },
+    {
+      "id": "security-review",
+      "source": "github/awesome-copilot",
+      "skill": "security-review",
+      "title": "Security Review",
+      "category": "backend",
+      "recommended_scope": "project",
+      "description": "Focused source-level security assessment of inputs, access control and trust boundaries; no active probing or automatic fixes.",
+      "url": "https://skills.sh/github/awesome-copilot/security-review"
     },
     {
       "id": "clean-architecture",
@@ -158,8 +188,11 @@
     },
     {
       "id": "backend",
-      "description": "Application architecture and test-driven delivery.",
+      "description": "PostgreSQL, root-cause debugging, security review and optional architecture/testing guidance.",
       "skill_ids": [
+        "supabase-postgres-best-practices",
+        "systematic-debugging",
+        "security-review",
         "clean-architecture",
         "test-driven-development"
       ]

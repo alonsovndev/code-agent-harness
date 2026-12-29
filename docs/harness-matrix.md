@@ -28,6 +28,9 @@ Do not symlink whole harness config roots because they contain local auth, sessi
 | Create a new website | `web-creation` | `$create-web` | `/create-web` | `/create-web` | `Create Web` | `/web-creation` |
 | Audit an existing website | `web-audit` | `$audit-web` | `/audit-web` | `/audit-web` | `Audit Web` | `/web-audit` |
 | Review or improve existing UI | `ui-refinement` | `$improve-ui` | `/improve-ui` | `/improve-ui` | `Improve UI` | `/ui-refinement` |
+| Create a new backend | `backend-creation` | `$create-backend` | `/create-backend` | `/create-backend` | `Create Backend` | `/backend-creation` |
+| Audit an existing backend | `backend-audit` | `$audit-backend` | `/audit-backend` | `/audit-backend` | `Audit Backend` | `/backend-audit` |
+| Review or improve existing backend | `backend-refinement` | `$improve-backend` | `/improve-backend` | `/improve-backend` | `Improve Backend` | `/backend-refinement` |
 | Wire AI tooling into a target repo | `ai-repo-setup` | `$setup-ai` | `/setup-ai` | `/setup-ai` | `Setup AI` | `ai-repo-setup` |
 | Scaffold a multi-repo project workspace | `workspace-setup` | `$setup-workspace` | `/setup-workspace` | `/setup-workspace` | `Setup Workspace` | `workspace-setup` |
 | Post-clone repo bootstrap | `git-repo-setup` | `$setup-repo` | `/setup-repo` | `/setup-repo` | `Setup Repo` | `git-repo-setup` |
@@ -46,11 +49,11 @@ The `code-review` agent is available in all harnesses for local post-change revi
 
 Commands and prompts are convenience entry points. Skills remain the source of truth for workflow rules and safety gates. Antigravity CLI has no separate commands directory — shared skills with Markdown frontmatter auto-convert to slash commands (e.g. `/git-repo-flow`).
 
-See [Website and UI workflows](web-workflows.md) for capability discovery, focus options and approvals.
+See [Website and UI workflows](web-workflows.md) and [Backend workflows](backend-workflows.md) for capability discovery, focus options and approvals.
 
 ## Daily engineering workflows
 
-Eight daily engineering workflows are available alongside 20 other commands, for **28 canonical commands** in total. Each named workflow has four provider-specific command adapters and a first-party skill equivalent where applicable for Antigravity. Parity is checked statically, not by asserting identical model behavior. No model-to-model orchestration is introduced.
+Eight daily engineering workflows are available alongside 23 other commands, for **31 canonical commands** in total. Each named workflow has four provider-specific command adapters and a first-party skill equivalent where applicable for Antigravity. Parity is checked statically, not by asserting identical model behavior. No model-to-model orchestration is introduced.
 
 | Goal | Claude | Codex | OpenCode | Copilot | Antigravity first-party skill |
 |---|---|---|---|---|---|

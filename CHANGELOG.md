@@ -4,6 +4,11 @@ Notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+### Added
+
+- Three portable backend workflows for greenfield services, read-only audits and approved incremental improvements, with focus options and first-party Java/Spring Boot guidance.
+- Three optional backend community catalog references for PostgreSQL, debugging and project-scoped security review; no third-party skill implementations bundled.
+
 ### Changed
 
 - Improved installation, upgrade and release documentation for v0.3.2.
