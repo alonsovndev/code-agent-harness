@@ -30,6 +30,8 @@ public_pages = [
     "docs/web-workflows.md",
     "docs/example-workflows.md",
     "docs/social-launch-kit.md",
+    "docs/third-party-skills.md",
+    "docs/community-skills-usage.md",
 ]
 required_images = ["assets/hero.svg", "assets/architecture.svg", "assets/workflow.svg"]
 
