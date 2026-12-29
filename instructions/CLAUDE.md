@@ -129,6 +129,7 @@ Do not impose framework-specific layout, testing, database, or Docker rules on u
 - For code-change verification, build/lint/type-check/test selection, coverage gates, static analysis, architecture guards, CI checks, hooks, or smoke tests, use the `quality-gates` skill.
 - For local post-change review before declaring work complete, use the `code-review` agent when available.
 - For Python FastAPI, DDD, SQLAlchemy, pytest, PostgreSQL, Docker, or batch/CronJob work, use the `python-fastapi-ddd` skill and `instructions/stacks/python-fastapi-ddd.md`.
+- For Java and Spring Boot backends, use the `java-spring-boot` skill when the stack matches; preserve local build, framework, persistence and testing conventions.
 - For React web projects using Vite or Ant Design (`antd`), use the `react-vite-antd` skill and `instructions/stacks/react-vite-antd.md`; for architecture-only reviews, use the `react-ui` agent when available.
 - For React Native/Expo mobile apps, use `react-native-expo` and the `react-native` agent when relevant; keep device builds, native permissions and offline synchronization checks conditional on the project.
 - For MCP tool integrations, agent workers, multi-project routing and sandbox boundaries, use `agent-systems-design` and the `agent-systems` agent when relevant. Enforce sensitive permissions in tools/sandboxes, not just prompts.

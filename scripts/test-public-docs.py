@@ -28,6 +28,7 @@ public_pages = [
     "docs/winget.md",
     "docs/architecture-overview.md",
     "docs/web-workflows.md",
+    "docs/backend-workflows.md",
     "docs/example-workflows.md",
     "docs/social-launch-kit.md",
 ]

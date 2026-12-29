@@ -23,7 +23,7 @@ Code Agent Harness is an independent open-source project, not affiliated with or
 Without a common setup, each coding assistant can require separately maintained instructions, commands, and review criteria. Code Agent Harness gives you:
 
 - **One source of truth:** versioned engineering rules, first-party skills, agents, and command equivalents.
-- **Repeatable workflows:** 28 canonical commands for planning, development, reviews, debugging, tests, and releases.
+- **Repeatable workflows:** 31 canonical commands for planning, development, reviews, debugging, tests, and releases.
 - **Portable handoffs:** move from Claude to Codex (or another CLI) with an explicit, inspectable Markdown summary.
 - **Human control:** existing repository rules, quality gates, provider permissions, and approval boundaries stay in place.
 - **Cross-platform setup:** macOS, Linux, WSL2, and native Windows 11.
@@ -197,7 +197,7 @@ The repository contains:
 | `instructions/` | Shared rules, coding conventions, and stack-specific guidelines |
 | `skills/` | Original first-party, reusable engineering playbooks |
 | `agents/` | Specialist reviewer, engineering, and domain-agent definitions |
-| `commands/` and `adapters/codex/skills/` | Provider-specific entry points for the 28 canonical workflows |
+| `commands/` and `adapters/codex/skills/` | Provider-specific entry points for the 31 canonical workflows |
 | `orchestration/` | Handoffs, task templates, quality gates, and routing guidance |
 | `scripts/` | Safe setup, verification, uninstall, release bootstrap, and self-tests |
 | `docs/` | Architecture, usage, safety, troubleshooting, and contribution guides |
@@ -229,6 +229,10 @@ See [Third-party skills and migration](docs/third-party-skills.md) for prerequis
 ## Website and UI workflows
 
 Create a new site with `create-web`, audit an existing site with `audit-web`, or refine an existing interface with `improve-ui`. For findings only, use `improve-ui --audit`. Optional approved skills are discovered by capability when the active assistant supports it. See [Website and UI workflows](docs/web-workflows.md) for all provider entry points, options and approval gates.
+
+## Backend development workflows
+
+Plan and create a backend with `create-backend`, assess an existing service with `audit-backend`, or review and incrementally improve one with `improve-backend`. Use `improve-backend --audit` for a read-only review or `audit-backend --focus security` for a focused assessment. First-party guidance includes Python/FastAPI and Java/Spring Boot, without mandating either stack. See [Backend workflows](docs/backend-workflows.md) for provider entry points, supported focuses, capability selection and approval gates.
 
 ## Examples worth trying
 

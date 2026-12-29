@@ -105,6 +105,10 @@ From a developer checkout, use `bash scripts/community-skills.sh catalog` or `ba
 
 The curated catalog records listing URLs and a check date only, **not** audited licensing, approved binaries, or reproducible version pins. Confirm the upstream repository, current skill contents, license, executable scripts, prompts and needed permissions before installation or update. See [Catalog contribution policy](../catalog/README.md) for adding and maintaining references.
 
+## Using installed skills in development workflows
+
+The [web workflows](web-workflows.md) and [backend workflows](backend-workflows.md) select relevant, approved skills from the current assistant by capability, not a fixed third-party name. The catalog is a discovery aid only, not a runtime dependency. Use `--first-party-only` to skip community guidance. When discovery or loading is unavailable, the first-party checks still apply. Installation is not permission to execute scripts, access secrets or contact external services.
+
 ## Uninstall behavior
 
 `uninstall.sh --all` (or `uninstall.ps1 -All`) removes only first-party entries owned by Code Agent Harness. It leaves community skills, provider-managed roots, and other unowned content intact. Native Windows never replaces the entire root directory with a bundled copy. No skill registry, marketplace installation, or external command execution is part of this change.

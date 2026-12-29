@@ -47,7 +47,7 @@ Active agents in this workspace. Every file in `agents/` is listed here; keep th
 
 Routing notes:
 - Route discovery and requirement clarification to `product-ba`; route architecture planning to `tech-lead`, and deployment readiness/recovery analysis to `release-engineer`.
-- Route stack work to the matching domain agent: `react-ui` (React web), `react-native` (mobile), `python-api` (backend), `postgresql` (database), `terraform` (infrastructure), and `agent-systems` (MCP and agent workers). Use mobile/agentic guidance only in repositories that actually need it.
+- Route stack work to the matching domain agent: `react-ui` (React web), `react-native` (mobile), `python-api` (Python/FastAPI backend), `postgresql` (database), `terraform` (infrastructure), and `agent-systems` (MCP and agent workers). Use mobile/agentic guidance only in repositories that actually need it. For Java/Spring Boot work, apply the `java-spring-boot` skill; use the current assistant for implementation and `clean-architecture` for scoped architecture review. For other backends follow the detected stack and project conventions; do not route them to the Python specialist by default.
 - Route review work by intent: `code-review` for general post-change review, `bug-finder` for an untargeted correctness sweep, `test-engineer` for missing test evidence or flaky suites, `security-reviewer` for security-relevant changes, `release-engineer` for release and rollback preflight, `clean-architecture` for boundary questions, `ui-polish` for visual quality, and `doc-tracker` for stale documentation.
 - Prefer one primary agent at a time; add a second only when findings reveal a cross-domain concern.
 
