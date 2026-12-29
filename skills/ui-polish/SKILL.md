@@ -6,6 +6,8 @@ user-invocable: true
 ---
 # Interface Quality Review
 
+When the user directly invokes this entry point for design review (including the original Antigravity equivalent), use the shared `ui-refinement` skill in forced --audit mode and preserve legacy review options. When another workflow loads this skill as its supporting checklist, apply the checklist below directly; do not re-enter the refinement workflow.
+
 Use this first-party checklist when evaluating an interface already present in a project. Read the project's specifications and component code first. Make recommendations based on user tasks and observable behavior rather than personal styling preferences.
 
 ## Establish context

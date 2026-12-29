@@ -1,6 +1,6 @@
 ---
 name: ui-refinement
-description: "Use when auditing and refining an existing React/Vite/Ant Design UI so it feels intentionally designed — preserving functionality, information architecture, and technical architecture. Covers design audit, generic-AI-pattern detection, design direction, prioritized implementation, and verification. Keywords: improve ui, refine ui, design audit, generic ai ui, visual hierarchy, polish existing ui, saas look."
+description: "Use when auditing and refining an existing UI on its current stack so it feels intentionally designed — preserving functionality, information architecture, and technical architecture. Covers design audit, generic-AI-pattern detection, design direction, prioritized implementation, and verification. Keywords: improve ui, refine ui, design audit, generic ai ui, visual hierarchy, polish existing ui, saas look."
 argument-hint: "Target page, feature, or component area to refine, plus any focus areas such as typography, color, or layout."
 user-invocable: true
 ---
@@ -8,7 +8,17 @@ user-invocable: true
 
 Use this skill to review **and improve** an existing UI while preserving the product's identity, information architecture, functionality, and technical architecture. The objective is to make the interface feel intentionally designed by a strong product team — not like a generic AI-generated SaaS application.
 
-This skill is the implementing counterpart to `review-design`/`ui-polish`, which only report findings without editing. It is React/Vite/Ant Design focused; on other stacks apply only the stack-agnostic phases and defer detail to the `ui-polish` skill.
+This is the shared UI review and refinement workflow; apply the `workflow-contracts` and `community-capabilities` skills. Use `ui-polish` as the first-party review checklist, not a competing implementation workflow. Apply framework-specific advice only when that stack is detected.
+
+## Modes and scope
+
+- Default: inspect, report findings and plan, then wait for explicit approval before implementing.
+- `--audit`: findings and prioritized plan only; never edit files, install dependencies, branch, commit or open PRs.
+- `--focus <area>`: limit the assessment to design, branding, typography, color, layout, animation, responsive, ux or accessibility. Reject unsupported values; for broader SEO, content, performance or conversion use the web audit workflow.
+- `--first-party-only`: skip optional community skills. Resolve applicable design, UX, accessibility and stack capabilities at each invocation; record actual usage and first-party fallbacks.
+- Legacy review-design always uses audit mode, defaults to the current diff or requested component, maps --animation and --responsive to their corresponding focus, and supports --full for the whole page/feature. Never let other arguments override audit mode. Retain its concise category, exact location, one fix, blocking/advisory finding format.
+
+Never submit a live form or mutate live data during review. Do not automatically push, open a PR, release or deploy. If no existing UI exists, suggest the website creation workflow. For audit mode stop after Phase 5, even if the user previously approved unrelated changes.
 
 **Approval gate:** after the implementation plan (Phase 5), stop and present the design direction and prioritized plan. Do not edit files until the user approves.
 
@@ -30,9 +40,9 @@ This skill is the implementing counterpart to `review-design`/`ui-polish`, which
 
 ## Phase 1 — Inspect Before Changing
 
-Do not modify files during this phase. Inspect `package.json`, Vite configuration, entry points, routing, layout/page/shared components, Ant Design and theme configuration, CSS/design tokens, typography, and any screenshots or visual references.
+Do not modify files during this phase. Inspect available manifests, framework configuration, entry points, routing, layout/page/shared components, theme configuration, CSS/design tokens, typography, and any screenshots or visual references.
 
-Identify the existing design language: primary and secondary colors, typography system, spacing system, border-radius and shadow patterns, component and layout conventions, responsive breakpoints, reusable components, and existing AntD customization.
+Identify the existing design language: primary and secondary colors, typography system, spacing system, border-radius and shadow patterns, component and layout conventions, responsive breakpoints, reusable components, and existing design-system customization.
 
 ## Phase 2 — Design Audit
 
@@ -42,7 +52,7 @@ Evaluate the target against these dimensions:
 - **Typography** — Heading scale, body readability, weights, line heights, letter spacing, density, and contrast between primary/secondary/supporting information. Typography should create hierarchy, not decoration. Avoid huge headings, all-caps, excessive bold, and tiny secondary text.
 - **Layout & composition** — Alignment, grid structure, content width, vertical/horizontal rhythm, whitespace, density, section transitions, visual balance. Not every piece of content needs a card: use open layouts, dividers, typography, background changes, grouping, and whitespace when they communicate hierarchy better.
 - **Color** — Brand color, backgrounds, surfaces, text, borders, semantic colors, contrast. Color should communicate hierarchy and meaning. Avoid random gradients, excessive accents, decorative color, and multiple competing primaries.
-- **Components** — Are components reusable, consistent, appropriately abstracted, and visually coherent — or repetitive and over-customized? Prefer existing AntD components; do not introduce another UI framework or duplicate existing components.
+- **Components** — Are components reusable, consistent, appropriately abstracted, and visually coherent — or repetitive and over-customized? Prefer existing project components; do not introduce another UI framework or duplicate existing components.
 
 ## Phase 3 — Detect Generic AI UI
 
@@ -76,6 +86,8 @@ Present the design direction and the P0/P1/P2 plan to the user, then stop. Only 
 
 ## Phase 6 — Implement
 
+Follow the detected stack and repository conventions; the following React/Vite/Ant Design examples apply only to projects already using those technologies. Do not introduce them into other stacks.
+
 - **React** — functional components, hooks, existing project patterns, state management, and routing. No unnecessary architectural changes.
 - **TypeScript** — maintain strict typing; no `any`, unnecessary assertions, or duplicated types.
 - **Vite** — do not modify configuration unless required.
@@ -106,11 +118,11 @@ After the visual changes, check for duplicated CSS or components, unnecessary ab
 
 ## Phase 12 — Verification
 
-Run the project's actual checks from `package.json` — at minimum lint, type-check, build, and relevant tests where the scripts exist. Do not invent scripts. Fix issues introduced by these changes; report anything that could not be verified.
+Run the project's actual checks from its build manifests and documented tooling — at minimum lint, type-check, build, and relevant tests where the scripts exist. Do not invent scripts. Fix issues introduced by these changes; report anything that could not be verified.
 
 ## Final Report
 
-Provide: **Design audit** (biggest problems found), **Changes made**, **Generic AI patterns removed or reduced**, **Design decisions** (the important intentional ones), **Technical changes**, **Verification** (lint/type-check/build/tests, with anything unverified flagged), and **Remaining opportunities** (only meaningful improvements intentionally left for future work — never a full redesign).
+Include the scope, capability usage and verification limitations. Provide: **Design audit** (biggest problems found), **Changes made**, **Generic AI patterns removed or reduced**, **Design decisions** (the important intentional ones), **Technical changes**, **Verification** (lint/type-check/build/tests, with anything unverified flagged), and **Remaining opportunities** (only meaningful improvements intentionally left for future work — never a full redesign).
 
 ## Never
 

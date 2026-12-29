@@ -26,6 +26,9 @@ python3 "$repo_root/scripts/test-workflow-contracts.py" "$repo_root"
 echo "==> test-daily-workflows.py"
 python3 "$repo_root/scripts/test-daily-workflows.py" "$repo_root"
 
+echo "==> test-web-workflows.py"
+python3 "$repo_root/scripts/test-web-workflows.py" "$repo_root"
+
 echo "==> test-public-docs.py"
 python3 "$repo_root/scripts/test-public-docs.py" "$repo_root"
 
