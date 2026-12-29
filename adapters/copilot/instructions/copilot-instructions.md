@@ -46,7 +46,7 @@ Active agents in this workspace. Every file in `agents/` is listed here; keep th
     - Purpose: MCP tool contracts, delegated agents, job isolation, permissions, sandbox boundaries and controlled orchestration.
 
 Routing notes:
-- Route discovery and requirement clarification to `product-ba`; route architecture planning to `tech-lead`, and deployment readiness/recovery analysis to `release-engineer`.
+- Handle simple discovery and design directly; route substantial discovery and requirement clarification to `product-ba`, consequential architecture planning to `tech-lead`, and deployment readiness/recovery analysis to `release-engineer` when appropriate.
 - Route stack work to the matching domain agent: `react-ui` (React web), `react-native` (mobile), `python-api` (Python/FastAPI backend), `postgresql` (database), `terraform` (infrastructure), and `agent-systems` (MCP and agent workers). Use mobile/agentic guidance only in repositories that actually need it. For Java/Spring Boot work, apply the `java-spring-boot` skill; use the current assistant for implementation and `clean-architecture` for scoped architecture review. For other backends follow the detected stack and project conventions; do not route them to the Python specialist by default.
 - Route review work by intent: `code-review` for general post-change review, `bug-finder` for an untargeted correctness sweep, `test-engineer` for missing test evidence or flaky suites, `security-reviewer` for security-relevant changes, `release-engineer` for release and rollback preflight, `clean-architecture` for boundary questions, `ui-polish` for visual quality, and `doc-tracker` for stale documentation.
 - Prefer one primary agent at a time; add a second only when findings reveal a cross-domain concern.
@@ -69,7 +69,7 @@ Routing notes:
 - Remote synchronization requires prior authorization. Without it, create the branch from the locally available `main` and report that its freshness is unverified; if local `main` is unavailable or unsafe to use, stop and ask.
 - Require tests and review before merging.
 - Before staging and again before a requested commit, check the current branch. Never stage or commit on `main`, `master`, or a detached HEAD. Commit on any other named working branch; `feat/*`, `fix/*`, and `hotfix/*` are examples.
-- Do not commit changes unless the user explicitly asks for a commit, or invokes a create-PR command or skill — that invocation counts as an explicit request to commit the current changes (splitting them logically), push the working branch, and create the PR.
+- Do not commit changes unless the user explicitly asks for a commit or invokes Start Work or Create PR through a supported entry point. Explicit Start Work invocation authorizes a scoped local commit after approved implementation and all required checks pass, never a push. `--plan`, `--no-commit` and explicit user/project prohibitions take precedence; failed, blocked or not-run required checks prevent automatic commits. Merely loading a supporting skill does not authorize commits. Explicit Create PR invocation authorizes committing scoped current changes (splitting logically), pushing the working branch and opening the PR subject to project rules.
 - Never push commits on `main`, `master`, or a detached HEAD — not even with explicit approval, and not within the create-PR flow. Push only from a named working branch (`feat/*`, `fix/*`, `refactor/*`, `chore/*`, `hotfix/*`, or another named branch), and only when the user explicitly asks or the create-PR flow has been invoked. If a protected branch needs a push, do the local step and give the user the exact command to run.
 - Use the `git-repo-flow`, `git-commit`, and `git-create-pr` skills for detailed workflow rules.
 
@@ -121,6 +121,8 @@ These rules apply to **all** work. Violations block completion.
 ### Edit the Minimum
 - Make the smallest, most focused changes that solve the problem.
 - Avoid over-engineering, refactoring unrelated code, or gold-plating.
+- Use proportional planning: for clear, low-risk small changes, understand, implement within the requested scope and verify; for medium changes, propose a short plan and obtain approval; for large, uncertain or high-risk work, refine requirements, compare meaningful alternatives and obtain phased plan approval. Risk overrides size. Reuse confirmed decisions and avoid mandatory interviews, diagrams, specs or specialist delegation for simple tasks. Do not treat declined planning as approval to implement.
+- Keep idea exploration, solution design and prompt refinement read-only unless implementation is separately requested. Prompt refinement is supporting guidance selected by intent, not a canonical command. Use `idea-refinement`, `solution-design`, `prompt-refinement` and `work-execution` when relevant; workflows are independently usable, not mandatory sequential steps. Prefer the simplest correct design; do not omit security, correctness, data integrity or verification to reduce complexity.
 - If a change affects multiple files, keep each edit scoped and necessary.
 - Prefer local code until reuse, boundary protection, or testability creates a real extraction need.
 - Accept small duplication when a shared abstraction would be harder to understand or change.

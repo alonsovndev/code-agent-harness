@@ -2,7 +2,7 @@
 
 ## What is Code Agent Harness?
 
-An open-source, first-party configuration toolkit for reusable engineering instructions, skills, specialist agents and 34 workflow entry points across supported AI coding assistants. It is not an AI model, provider router, or automatic multi-provider orchestration service.
+An open-source, first-party configuration toolkit for reusable engineering instructions, skills, specialist agents and 36 workflow entry points across supported AI coding assistants. It is not an AI model, provider router, or automatic multi-provider orchestration service.
 
 ## Is it free? Do I need another subscription?
 
@@ -30,11 +30,11 @@ For package-manager installs, run `cah setup`, choose your assistants, then run 
 
 ## Where do I enter start-work?
 
-Inside a configured assistant, not in PowerShell, Bash or Zsh. Use `/start-work` in Claude Code or OpenCode, `$start-work` in Codex CLI, or the named Start Work prompt in Copilot. Antigravity offers related skills rather than full command parity. See the [provider matrix](harness-matrix.md).
+Inside a configured assistant, not in PowerShell, Bash or Zsh. Use `/start-work` in Claude Code or OpenCode, `$start-work` in Codex CLI, or the named Start Work prompt in Copilot. Antigravity uses `/work-execution` for this workflow. See the [provider matrix](harness-matrix.md).
 
 ## Does start-work change files or commit?
 
-It is a working workflow: it may create a branch, edit application code, run checks and commit locally. Large changes pause for plan approval. It does not push or open a PR without a separate request. Use `/start-work --plan` with the task context to write a local spec without branching or editing application code. A read-only workflow such as `/resume-work` is a better first choice if you do not want any file changes. Provider permissions and repository rules still apply; review actual actions and results.
+It is a working workflow: it may create a branch, edit application code, run checks, and commit scoped changes locally by default after required checks pass. Use `--no-commit` to opt out. Medium and large/high-risk changes pause for plan approval. Remote synchronization requires authorization too. It does not push or open a PR without a separate request. Use `/start-work --plan` with the task context to prepare a local spec after confirmation (or inline if read-only) without branching or editing application code. A read-only workflow such as `/resume-work` is a better first choice if you do not want any file changes. Provider permissions and repository rules still apply; review actual actions and results.
 
 ## Can I change assistants during a task?
 

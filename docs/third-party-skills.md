@@ -97,7 +97,7 @@ cah skills plan frontend --agent claude --agent codex
 cah skills plan frontend --agent claude --scope project
 ```
 
-The included profiles are `frontend`, `backend`, `mobile`, `devops`, and `ai-agents`. Each `plan` prints complete, reviewable `cah skills add` commands in a deterministic order **without running the skills CLI**, accessing the network, or changing any local files. `plan` requires explicit target agents. Defaults favor a single global install for skills reused across projects, and a project-local install for special-purpose skills. `--scope global|project` overrides all per-skill recommendations when necessary.
+The included profiles are `frontend`, `backend`, `mobile`, `devops`, `ai-agents`, and `planning`. Each `plan` prints complete, reviewable `cah skills add` commands in a deterministic order **without running the skills CLI**, accessing the network, or changing any local files. `plan` requires explicit target agents. Defaults favor a single global install for skills reused across projects, and a project-local install for special-purpose skills. `--scope global|project` overrides all per-skill recommendations when necessary.
 
 Run each selected `--project` command inside the actual project checkout. Do **not** run project installations from within Code Agent Harness just because the catalog lives here. A catalog recommendation is not a grant of privileges or approval to execute a skill.
 
@@ -118,3 +118,5 @@ The [web workflows](web-workflows.md) and [backend workflows](backend-workflows.
 See [Symlink map](./symlink-map.md) and [Windows](./windows.md) for platform-specific details.
 
 For mobile-specific selection and current Expo skill references, see [Mobile workflows](mobile-workflows.md#recommended-community-skills). Preview the mobile profile and install only applicable skills after review.
+
+For optional planning skills, see [Planning workflows](planning-workflows.md#recommended-community-skills). Install only guidance that adds value; the first-party workflows are sufficient by default.

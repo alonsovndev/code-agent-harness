@@ -26,7 +26,7 @@ The primary purpose of Code Agent Harness is **one configuration standard across
 
 | Goal | Claude Code | Codex CLI | OpenCode | Copilot CLI | Antigravity CLI |
 |---|---|---|---|---|---|
-| Plan/implement a task | `/start-work` | `$start-work` | `/start-work` | Start Work | `/spec-planning` + `/git-repo-flow` |
+| Plan/implement a task | `/start-work` | `$start-work` | `/start-work` | Start Work | `/work-execution` |
 | Create a PR | `/create-pr` | `$create-pr` | `/create-pr` | Create PR | `/git-create-pr` |
 | Release-readiness report | `/release-readiness` | `$release-readiness` | `/release-readiness` | Release Readiness | `/release-operations` |
 | Architecture explanation | `/explain-architecture` | `$explain-architecture` | `/explain-architecture` | Explain Architecture | `/diagram-author` (related skill, not an identical command) |

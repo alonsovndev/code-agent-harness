@@ -25,6 +25,10 @@ For the classic creational/structural/behavioral pattern catalog (Factory, Singl
 - Adding abstractions only because a principle name can justify them.
 - Treating SOLID as more important than clear behavior, tests, security, or local project style.
 
+## Proportional decisions
+
+For small reversible choices, a short rationale and focused verification suffice. Compare alternatives and document significant tradeoffs only when they reduce real uncertainty or risk. For a proposed design, prefer reuse or a smaller scope before new components; apply `solution-design` when a decision merits analysis. Avoid creating artifacts or adding indirection solely to follow a process. Correctness, security, data safety and essential verification remain non-negotiable.
+
 ## Principle Priority
 
 Use this order when principles conflict:

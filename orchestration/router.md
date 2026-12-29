@@ -16,8 +16,9 @@ Routes work to the appropriate domain subagent. Prefer one primary subagent at a
 | **Infrastructure** | Terraform/OpenTofu modules, providers, state, IAM, CI/CD workflow | `terraform` | `terraform` |
 | **Cross-stack Architecture** | Layer boundaries, dependency direction, ports & adapters, DDD aggregates | `clean-architecture` | `clean-architecture-ddd`, `design-patterns` |
 | **Visual/UX Review** | Visual hierarchy, animation, responsive behavior, polish | `ui-polish` | `ui-polish`, `component-design` |
-| **Requirements** | Backlog, acceptance criteria, user stories, prioritization | `product-ba` | `agile-planning`, `technical-writer` |
-| **Architecture Planning** | C4 diagrams, ADRs, technical planning, sequencing, risk analysis | `tech-lead` | `diagram-author`, `technical-writer` |
+| **Requirements** | Backlog, acceptance criteria, user stories, prioritization | Current assistant; `product-ba` when needed | `idea-refinement`, `agile-planning`, `technical-writer` |
+| **Architecture Planning** | C4 diagrams, ADRs, technical planning, sequencing, risk analysis | Current assistant; `tech-lead` when needed | `solution-design`, `diagram-author`, `technical-writer` |
+| **Prompt Refinement** | Draft or review prompts without executing them | Current assistant; specialist only if independently authorized and useful | `prompt-refinement`, `context-efficiency` |
 | **Post-change Review** | General correctness, standards, completeness, and verification evidence | `code-review` | `quality-gates`, `secure-code-generation` |
 | **Test Engineering** | Regression reproduction, test gaps, flaky suites, contract/integration test selection | `test-engineer` | `test-strategy`, `quality-gates` |
 | **Security Assessment** | Auth, authorization, secrets, untrusted inputs, dependency and agent-tool threats | `security-reviewer` | `secure-code-generation`, `security-basics` |
@@ -47,7 +48,7 @@ Routes work to the appropriate domain subagent. Prefer one primary subagent at a
 
 1. **Start with scope**: Identify which domain the work touches first.
 2. **One primary at a time**: Route to one domain subagent; add others only when findings reveal cross-domain concerns.
-3. **Serial over fan-out**: Hand off sequentially — requirements → architecture → implementation → relevant test/security verification → final code review.
+3. **Serial over fan-out**: When multiple stages are justified, hand off sequentially; skip unnecessary requirements, architecture or delegation steps for clear low-risk work. Keep required verification and approval boundaries.
 4. **Do not over-delegate**: If the main agent can handle it directly with a skill, do so.
 5. **Preserve conventions**: Do not impose architecture patterns on projects that don't use them unless explicitly requested. Route `react-native` and `agent-systems` only when the target project actually uses those stacks.
 6. **Independent checks are conditional**: Use `test-engineer` to validate weak or missing regression evidence and `security-reviewer` for material security surfaces; don't invoke both on every small edit. A reviewer finding is not a passing automated check.

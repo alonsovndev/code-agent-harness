@@ -35,6 +35,9 @@ python3 "$repo_root/scripts/test-backend-workflows.py" "$repo_root"
 echo "==> test-mobile-workflows.py"
 python3 "$repo_root/scripts/test-mobile-workflows.py" "$repo_root"
 
+echo "==> test-planning-workflows.py"
+python3 "$repo_root/scripts/test-planning-workflows.py" "$repo_root"
+
 echo "==> test-public-docs.py"
 python3 "$repo_root/scripts/test-public-docs.py" "$repo_root"
 
