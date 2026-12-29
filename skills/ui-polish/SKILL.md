@@ -2,11 +2,11 @@
 name: ui-polish
 description: "Review usability and consistency of an existing interface, including screen layout, interactive states, small-screen behavior, and accessibility."
 argument-hint: "Page or component to inspect, target devices, and any known usability concern."
-user-invocable: true
+user-invocable: false
 ---
 # Interface Quality Review
 
-When the user directly invokes this entry point for design review (including the original Antigravity equivalent), use the shared `ui-refinement` skill in forced --audit mode and preserve legacy review options. When another workflow loads this skill as its supporting checklist, apply the checklist below directly; do not re-enter the refinement workflow.
+This is supporting guidance for the web audit and UI refinement workflows. Apply the checklist directly; it is not an independent command or an implementation approval. Use the `ui-refinement` skill in audit mode for a user-facing design review.
 
 Use this first-party checklist when evaluating an interface already present in a project. Read the project's specifications and component code first. Make recommendations based on user tasks and observable behavior rather than personal styling preferences.
 

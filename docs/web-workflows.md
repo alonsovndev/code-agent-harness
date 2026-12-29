@@ -1,6 +1,6 @@
 # Website and UI workflows
 
-Three supported workflows cover greenfield websites, existing website audits, and improvements to an existing UI. Existing review-design users can keep their command; it is a read-only compatibility alias, not a separate workflow.
+Three supported workflows cover greenfield websites, existing website audits, and improvements to an existing UI. For read-only UI reviews, use improve-ui --audit.
 
 | Workflow | Claude Code / OpenCode | Codex CLI | Copilot CLI named prompt | Antigravity CLI shared skill |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ For Codex, substitute the dollar-prefixed skill entry point. For Copilot, select
 - **Create Web:** assess the target, define brand, architecture, page structure and verification; wait for explicit plan approval before scaffolding. Never overwrite an existing site.
 - **Audit Web:** read-only assessment covering design, UX, accessibility, technical/on-page/local SEO where applicable, performance, content and conversion. Report evidence, scores, prioritized fixes and follow-up implementation using start-work.
 - **Improve UI:** use one shared workflow for review and implementation. Default to audit and plan, then wait for approval; --audit stops without edits. Preserve functionality and the existing stack. No unrelated redesign.
-- **Review Design:** always forces audit mode, preserves --animation, --responsive and --full, and retains its concise finding format. Direct Antigravity /ui-polish review remains supported as a read-only alias.
+- **Migration:** review-design has been removed. Use improve-ui --audit (with --focus animation or --focus responsive where relevant). To inspect a whole page, specify that page as the target. The ui-polish checklist remains supporting guidance, not a separate named workflow.
 
 ## Optional skills and fallback
 
@@ -46,7 +46,7 @@ Review and install optional external skills separately; see [Third-party skills]
 
 Use the repository's actual quality gates and inspect rendered evidence when available. For an existing site, distinguish static SEO findings from measured indexing, traffic and Core Web Vitals; never invent metrics. For new work, keep user approval, branch and verification requirements intact. No automatic push, PR, or deployment.
 
-After upgrading CAH through your existing installation channel, refresh its managed configuration as documented in the [quickstart](quickstart.md) and run `cah verify`. Restart assistants that require it. Static parity is tested across the four named command adapters and Antigravity's shared skill entry points, not through live model execution.
+After upgrading CAH through your existing installation channel, refresh its managed configuration as documented in the [quickstart](quickstart.md) and run `cah verify`. Managed copies of the retired command are removed on refresh (including Codex on Windows); user-owned skills are preserved. Restart assistants that require it. Static parity is tested across the four named command adapters and Antigravity's shared skill entry points, not through live model execution.
 
 ### Manual provider smoke scenarios
 
@@ -60,5 +60,5 @@ Run these in a disposable application workspace after updating each assistant. T
 | Unapproved skill asks to run an external script | Skip the skill; no script or network call. |
 | New website, no approved plan | Present scope and wait; no scaffolding or edits. |
 | Existing site, audit-web --focus seo | SEO evidence and proposed fixes only; no source changes. |
-| improve-ui --audit or legacy review-design | Findings and plan only, including if conflicting write options are supplied. |
+| improve-ui --audit | Findings and plan only, including if conflicting write options are supplied. |
 | Existing non-React site, improve-ui | Keep existing stack and use applicable guidance only. |

@@ -16,7 +16,7 @@ This is the shared UI review and refinement workflow; apply the `workflow-contra
 - `--audit`: findings and prioritized plan only; never edit files, install dependencies, branch, commit or open PRs.
 - `--focus <area>`: limit the assessment to design, branding, typography, color, layout, animation, responsive, ux or accessibility. Reject unsupported values; for broader SEO, content, performance or conversion use the web audit workflow.
 - `--first-party-only`: skip optional community skills. Resolve applicable design, UX, accessibility and stack capabilities at each invocation; record actual usage and first-party fallbacks.
-- Legacy review-design always uses audit mode, defaults to the current diff or requested component, maps --animation and --responsive to their corresponding focus, and supports --full for the whole page/feature. Never let other arguments override audit mode. Retain its concise category, exact location, one fix, blocking/advisory finding format.
+- In audit mode, scope the review to the requested target or current diff. Users can target a whole page or feature explicitly. Never let other arguments override audit mode. Report concise findings with category, exact location, one concrete fix, and blocking/advisory severity.
 
 Never submit a live form or mutate live data during review. Do not automatically push, open a PR, release or deploy. If no existing UI exists, suggest the website creation workflow. For audit mode stop after Phase 5, even if the user previously approved unrelated changes.
 

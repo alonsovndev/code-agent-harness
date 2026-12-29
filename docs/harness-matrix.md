@@ -28,7 +28,6 @@ Do not symlink whole harness config roots because they contain local auth, sessi
 | Create a new website | `web-creation` | `$create-web` | `/create-web` | `/create-web` | `Create Web` | `/web-creation` |
 | Audit an existing website | `web-audit` | `$audit-web` | `/audit-web` | `/audit-web` | `Audit Web` | `/web-audit` |
 | Review or improve existing UI | `ui-refinement` | `$improve-ui` | `/improve-ui` | `/improve-ui` | `Improve UI` | `/ui-refinement` |
-| Legacy read-only design review | `ui-refinement` | `$review-design` | `/review-design` | `/review-design` | `Review Design` | `/ui-refinement --audit` |
 | Wire AI tooling into a target repo | `ai-repo-setup` | `$setup-ai` | `/setup-ai` | `/setup-ai` | `Setup AI` | `ai-repo-setup` |
 | Scaffold a multi-repo project workspace | `workspace-setup` | `$setup-workspace` | `/setup-workspace` | `/setup-workspace` | `Setup Workspace` | `workspace-setup` |
 | Post-clone repo bootstrap | `git-repo-setup` | `$setup-repo` | `/setup-repo` | `/setup-repo` | `Setup Repo` | `git-repo-setup` |
@@ -51,7 +50,7 @@ See [Website and UI workflows](web-workflows.md) for capability discovery, focus
 
 ## Daily engineering workflows
 
-Eight daily engineering workflows are available alongside 21 other named entry points, for **29 canonical commands** in total (including the legacy review-design alias). Each named workflow has four provider-specific command adapters and a first-party skill equivalent where applicable for Antigravity. Parity is checked statically, not by asserting identical model behavior. No model-to-model orchestration is introduced.
+Eight daily engineering workflows are available alongside 20 other commands, for **28 canonical commands** in total. Each named workflow has four provider-specific command adapters and a first-party skill equivalent where applicable for Antigravity. Parity is checked statically, not by asserting identical model behavior. No model-to-model orchestration is introduced.
 
 | Goal | Claude | Codex | OpenCode | Copilot | Antigravity first-party skill |
 |---|---|---|---|---|---|

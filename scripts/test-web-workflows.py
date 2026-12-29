@@ -8,7 +8,6 @@ workflows = {
     "create-web": "web-creation",
     "audit-web": "web-audit",
     "improve-ui": "ui-refinement",
-    "review-design": "ui-refinement",
 }
 for command, shared in workflows.items():
     paths = [
@@ -28,13 +27,17 @@ for command, shared in workflows.items():
     assert f"name: {shared}\n" in skill
     assert "`community-capabilities`" in skill and "--first-party-only" in skill
     assert "user-invocable: true" in skill, f"{shared}: Antigravity entry missing"
-    if command == "review-design":
-        assert "forced --audit" in bodies[0] and "No argument may enable implementation" in bodies[0]
-        assert all(flag in bodies[0] for flag in ("--animation", "--responsive", "--full"))
     print(f"PASS {command}: four matching adapters and shared Antigravity skill")
 
-legacy = (root / "skills/ui-polish/SKILL.md").read_text()
-assert "forced --audit mode" in legacy and "do not re-enter" in legacy
+for removed in (
+    "commands/claude/review-design.md",
+    "commands/opencode/review-design.md",
+    "commands/copilot-prompts/review-design.prompt.md",
+    "adapters/codex/skills/review-design/SKILL.md",
+):
+    assert not (root / removed).exists(), f"removed command still present: {removed}"
+checklist = (root / "skills/ui-polish/SKILL.md").read_text()
+assert "user-invocable: false" in checklist and "supporting guidance" in checklist
 creation = (root / "skills/web-creation/SKILL.md").read_text()
 assert "Stop for explicit approval before writing files" in creation and "With `--plan`" in creation
 audit = (root / "skills/web-audit/SKILL.md").read_text()
