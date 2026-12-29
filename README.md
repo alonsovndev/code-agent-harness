@@ -23,7 +23,7 @@ Code Agent Harness is an independent open-source project, not affiliated with or
 Without a common setup, each coding assistant can require separately maintained instructions, commands, and review criteria. Code Agent Harness gives you:
 
 - **One source of truth:** versioned engineering rules, first-party skills, agents, and command equivalents.
-- **Repeatable workflows:** 31 canonical commands for planning, development, reviews, debugging, tests, and releases.
+- **Repeatable workflows:** 34 canonical commands for planning, development, reviews, debugging, tests, and releases.
 - **Portable handoffs:** move from Claude to Codex (or another CLI) with an explicit, inspectable Markdown summary.
 - **Human control:** existing repository rules, quality gates, provider permissions, and approval boundaries stay in place.
 - **Cross-platform setup:** macOS, Linux, WSL2, and native Windows 11.
@@ -197,7 +197,7 @@ The repository contains:
 | `instructions/` | Shared rules, coding conventions, and stack-specific guidelines |
 | `skills/` | Original first-party, reusable engineering playbooks |
 | `agents/` | Specialist reviewer, engineering, and domain-agent definitions |
-| `commands/` and `adapters/codex/skills/` | Provider-specific entry points for the 31 canonical workflows |
+| `commands/` and `adapters/codex/skills/` | Provider-specific entry points for the 34 canonical workflows |
 | `orchestration/` | Handoffs, task templates, quality gates, and routing guidance |
 | `scripts/` | Safe setup, verification, uninstall, release bootstrap, and self-tests |
 | `docs/` | Architecture, usage, safety, troubleshooting, and contribution guides |
@@ -233,6 +233,10 @@ Create a new site with `create-web`, audit an existing site with `audit-web`, or
 ## Backend development workflows
 
 Plan and create a backend with `create-backend`, assess an existing service with `audit-backend`, or review and incrementally improve one with `improve-backend`. Use `improve-backend --audit` for a read-only review or `audit-backend --focus security` for a focused assessment. First-party guidance includes Python/FastAPI and Java/Spring Boot, without mandating either stack. Preview optional recommended backend skills with `cah skills plan backend --agent claude --agent codex`. See [Backend workflows](docs/backend-workflows.md) for provider entry points, supported focuses, installation recommendations and approval gates.
+
+## Mobile development workflows
+
+Plan new apps with `create-mobile`, review existing apps with `audit-mobile`, or improve them incrementally with `improve-mobile`. Use `improve-mobile --audit` for read-only review or `audit-mobile --focus offline` for a focused assessment. The workflows preserve existing stacks, use React Native/Expo guidance only when relevant, and report Android/iOS verification separately. See [Mobile workflows](docs/mobile-workflows.md) for provider entry points, optional skills and approval gates.
 
 ## Examples worth trying
 

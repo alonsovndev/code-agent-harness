@@ -1,6 +1,6 @@
 ---
 name: community-capabilities
-description: "Resolve optional installed specialist guidance by task capability, not fixed skill names. Use for web and backend creation, audits and refinement; never install or invoke another provider."
+description: "Resolve optional installed specialist guidance by task capability, not fixed skill names. Use for web, backend and mobile creation, audits and refinement; never install or invoke another provider."
 ---
 # Optional community capability resolution
 
@@ -20,23 +20,26 @@ Apply this first-party protocol inside the current assistant, after reading proj
 | --- | --- |
 | design | Visual hierarchy, typography, layout, branding, intentional visual design |
 | ux | Navigation, task flows, interaction patterns, feedback, responsive layout |
-| accessibility | Semantic markup, keyboard and assistive technology, contrast, accessible forms |
+| accessibility | Platform-appropriate semantics, keyboard and assistive technology, contrast, accessible forms and touch targets |
 | seo | Technical and on-page search discoverability, metadata, structured data, localization |
-| performance | Measured browser or backend performance, bottleneck diagnosis, resource usage, loading, query/IO costs and stack-specific optimization |
+| performance | Measured browser, backend or native mobile performance, bottleneck diagnosis, resource usage, loading, query/IO costs and stack-specific optimization |
 | content | Accurate copy, voice, content structure and localization |
 | conversion | User journeys, meaningful calls to action, lead or booking friction |
-| architecture | Backend boundaries, domain modeling, dependency direction, module or service design |
+| architecture | Application and backend boundaries, domain modeling, dependency direction, module or service design |
 | api | API or event contracts, validation, compatibility, versioning, documentation |
 | database | Persistence, data integrity, migrations, transactions, query and schema review; engine-specific optimization and pooling where applicable |
 | security | Threat modeling, source-level security review, access control, input validation, secrets and dependency security |
 | testing | Unit, integration, contract, regression, architecture and security testing; reproduce failures and verify hypotheses |
 | observability | Logs, correlation, metrics, tracing, health, alerting and error reporting |
 | reliability | Resilience, failure handling, root-cause investigation, delivery semantics, idempotency and recovery |
-| delivery | Build, CI/CD, containers, runtime configuration, safe migrations and deployment planning |
+| delivery | Build, CI/CD, containers, runtime configuration, safe migrations, native signing/distribution and deployment planning |
 | maintainability | Code organization, readability, coupling, dependency and documentation hygiene |
+| offline | Local durability, cache policy, migrations, synchronization, conflicts and recovery under intermittent connectivity |
+| compatibility | Native modules, OS/SDK/toolchain versions, lifecycle, permissions and runtime/build compatibility |
+| notifications | Push/local notification permissions, registration, lifecycle, account binding, deep links and privacy |
 | stack | Practices compatible with the detected framework and tooling |
 
-Use the web or backend interpretation of performance according to the calling workflow. Do not apply HTTP, relational database, messaging or cloud-specific advice to backends that do not use those technologies. Do not apply search or conversion advice to private internal screens unless expressly relevant. Do not use React-specific guidance on a non-React site or web-only guidance for native mobile screens. For debugging and security guidance, keep diagnostics within the authorized scope: redact sensitive data, use existing evidence in read-only modes, and do not add instrumentation, execute active probes, delete existing code or modify files without explicit implementation approval. Re-evaluate the inventory each invocation; replacing, adding or removing skills does not change command syntax.
+Use the web, backend or mobile interpretation of performance according to the calling workflow. Do not apply HTTP, relational database, messaging or cloud-specific advice to backends that do not use those technologies. Do not apply search or conversion advice to private internal screens unless expressly relevant. For mobile UX, prefer native navigation, safe areas, gestures and device accessibility; do not require search, conversion, cloud sync, push or store publishing for an app that does not need them. Distinguish device evidence from static analysis and never let installed guidance authorize builds, signing, OTA publication or real notification sends. Do not use React-specific guidance on a non-React site or web-only guidance for native mobile screens. For debugging and security guidance, keep diagnostics within the authorized scope: redact sensitive data, use existing evidence in read-only modes, and do not add instrumentation, execute active probes, delete existing code or modify files without explicit implementation approval. Re-evaluate the inventory each invocation; replacing, adding or removing skills does not change command syntax.
 
 ## Report
 

@@ -116,3 +116,5 @@ The [web workflows](web-workflows.md) and [backend workflows](backend-workflows.
 `uninstall.sh --all` (or `uninstall.ps1 -All`) removes only first-party entries owned by Code Agent Harness. It leaves community skills, provider-managed roots, and other unowned content intact. Native Windows never replaces the entire root directory with a bundled copy. No skill registry, marketplace installation, or external command execution is part of this change.
 
 See [Symlink map](./symlink-map.md) and [Windows](./windows.md) for platform-specific details.
+
+For mobile-specific selection and current Expo skill references, see [Mobile workflows](mobile-workflows.md#recommended-community-skills). Preview the mobile profile and install only applicable skills after review.

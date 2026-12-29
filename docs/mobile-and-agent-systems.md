@@ -38,3 +38,5 @@ Verification: security-reviewer checks project isolation and prompt injection; t
 ```
 
 Use `orchestration/router.md` and `orchestration/handoff-contract.md` for the canonical generic delegation contract. These are guidance samples, not executable remote workflows.
+
+For greenfield planning, read-only audits and approved improvements, use the consolidated [mobile workflows](mobile-workflows.md). The React Native specialist remains a supporting option for stack-specific work.

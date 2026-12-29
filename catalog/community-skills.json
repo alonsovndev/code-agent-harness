@@ -104,16 +104,6 @@
       "url": "https://skills.sh/obra/superpowers/test-driven-development"
     },
     {
-      "id": "building-native-ui",
-      "source": "expo/skills",
-      "skill": "building-native-ui",
-      "title": "Expo Native UI",
-      "category": "mobile",
-      "recommended_scope": "project",
-      "description": "Native UI guidance for Expo-based mobile apps.",
-      "url": "https://skills.sh/expo/skills/building-native-ui"
-    },
-    {
       "id": "vercel-react-native-skills",
       "source": "vercel-labs/agent-skills",
       "skill": "vercel-react-native-skills",
@@ -144,16 +134,6 @@
       "url": "https://skills.sh/coreyhaines31/cybersecurity-skills/dependency-audit"
     },
     {
-      "id": "expo-cicd-workflows",
-      "source": "expo/skills",
-      "skill": "expo-cicd-workflows",
-      "title": "Expo CI/CD Workflows",
-      "category": "devops",
-      "recommended_scope": "project",
-      "description": "Build and validate Expo EAS CI/CD workflow configuration.",
-      "url": "https://skills.sh/expo/skills/expo-cicd-workflows"
-    },
-    {
       "id": "mcp-builder",
       "source": "anthropics/skills",
       "skill": "mcp-builder",
@@ -172,6 +152,86 @@
       "recommended_scope": "global",
       "description": "Design and maintain reusable agent skills.",
       "url": "https://skills.sh/anthropics/skills/skill-creator"
+    },
+    {
+      "id": "expo-native-ui",
+      "source": "expo/skills",
+      "skill": "expo-native-ui",
+      "title": "Expo Native UI",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "Native screen layout, controls and platform-appropriate UI.",
+      "url": "https://skills.sh/expo/skills/expo-native-ui"
+    },
+    {
+      "id": "expo-design-system",
+      "source": "expo/skills",
+      "skill": "expo-design-system",
+      "title": "Expo Design System",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "Design tokens, reusable components and visual consistency.",
+      "url": "https://skills.sh/expo/skills/expo-design-system"
+    },
+    {
+      "id": "expo-router",
+      "source": "expo/skills",
+      "skill": "expo-router",
+      "title": "Expo Router",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "File-based navigation and native navigation patterns.",
+      "url": "https://skills.sh/expo/skills/expo-router"
+    },
+    {
+      "id": "expo-data-fetching",
+      "source": "expo/skills",
+      "skill": "expo-data-fetching",
+      "title": "Expo Data Fetching",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "API requests, cache and offline-aware data access.",
+      "url": "https://skills.sh/expo/skills/expo-data-fetching"
+    },
+    {
+      "id": "expo-dev-client",
+      "source": "expo/skills",
+      "skill": "expo-dev-client",
+      "title": "Expo Development Client",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "Native development builds and runtime compatibility.",
+      "url": "https://skills.sh/expo/skills/expo-dev-client"
+    },
+    {
+      "id": "expo-upgrade",
+      "source": "expo/skills",
+      "skill": "expo-upgrade",
+      "title": "Expo Upgrade",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "SDK upgrades and dependency compatibility.",
+      "url": "https://skills.sh/expo/skills/expo-upgrade"
+    },
+    {
+      "id": "eas-workflows",
+      "source": "expo/skills",
+      "skill": "eas-workflows",
+      "title": "EAS Workflows",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "EAS workflow configuration and CI/CD planning; cloud operations require separate approval.",
+      "url": "https://skills.sh/expo/skills/eas-workflows"
+    },
+    {
+      "id": "expo-module",
+      "source": "expo/skills",
+      "skill": "expo-module",
+      "title": "Expo Module",
+      "category": "mobile",
+      "recommended_scope": "project",
+      "description": "Platform-specific native modules and configuration.",
+      "url": "https://skills.sh/expo/skills/expo-module"
     }
   ],
   "profiles": [
@@ -199,11 +259,17 @@
     },
     {
       "id": "mobile",
-      "description": "React Native and Expo app development.",
+      "description": "React Native and Expo UI, navigation, data access, native compatibility and conditional delivery guidance.",
       "skill_ids": [
         "vercel-react-native-skills",
-        "building-native-ui",
-        "expo-cicd-workflows"
+        "expo-native-ui",
+        "expo-design-system",
+        "expo-router",
+        "expo-data-fetching",
+        "expo-dev-client",
+        "expo-upgrade",
+        "eas-workflows",
+        "expo-module"
       ]
     },
     {

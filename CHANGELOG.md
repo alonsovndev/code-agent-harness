@@ -7,6 +7,8 @@ Notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Added
 
 - Three portable backend workflows for greenfield services, read-only audits and approved incremental improvements, with focus options and first-party Java/Spring Boot guidance.
+- Three portable mobile workflows for greenfield apps, read-only audits and approved improvements; platform-specific evidence and delivery approval gates.
+- Refresh optional Expo skill references and add mobile capability discovery without bundling third-party implementations.
 - Three optional backend community catalog references for PostgreSQL, debugging and project-scoped security review; no third-party skill implementations bundled.
 
 ### Changed

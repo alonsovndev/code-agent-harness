@@ -39,7 +39,8 @@ def main() -> None:
     assert "impeccable" in profiles["frontend"]["skill_ids"]
     assert "mcp-builder" in profiles["ai-agents"]["skill_ids"]
     assert "github-actions-efficiency" in profiles["devops"]["skill_ids"]
-    assert "expo-cicd-workflows" not in profiles["devops"]["skill_ids"]
+    assert "eas-workflows" not in profiles["devops"]["skill_ids"]
+    assert "expo-cicd-workflows" not in skills and "building-native-ui" not in skills
     print("PASS catalog schema, first-party exclusions and profile references")
 
     def invoke(*args: str) -> subprocess.CompletedProcess[str]:
@@ -76,6 +77,24 @@ def main() -> None:
     assert "clean-architecture" in profiles["backend"]["skill_ids"]
     assert "test-driven-development" in profiles["backend"]["skill_ids"]
     print("PASS recommended backend skills, scopes, ordering and optional supplements")
+    mobile_plan = invoke("plan", "mobile", "--agent", "claude", "--agent", "codex")
+    assert mobile_plan.returncode == 0, mobile_plan.stderr
+    mobile_ids = [
+        "vercel-react-native-skills", "expo-native-ui", "expo-design-system", "expo-router",
+        "expo-data-fetching", "expo-dev-client", "expo-upgrade", "eas-workflows", "expo-module",
+    ]
+    assert profiles["mobile"]["skill_ids"] == mobile_ids
+    expected = [
+        "cah skills add vercel-labs/agent-skills --skill vercel-react-native-skills --global --agent claude --agent codex"
+    ] + [
+        f"cah skills add expo/skills --skill {skill} --project --agent claude --agent codex"
+        for skill in mobile_ids[1:]
+    ]
+    commands = [line.strip() for line in mobile_plan.stdout.splitlines() if line.startswith("  cah skills add")]
+    assert commands == expected
+    for skill in mobile_ids:
+        assert skill in (ROOT / "docs/mobile-workflows.md").read_text(encoding="utf-8")
+    print("PASS mobile catalog references, project scopes and read-only plan")
     print("PASS read-only commands, explicit agents, scopes, rejection paths")
 
     invalid = copy.deepcopy(data)
