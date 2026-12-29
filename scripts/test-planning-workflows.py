@@ -14,7 +14,6 @@ def read(path):
 workflows = {
     "refine-idea": "idea-refinement",
     "design-solution": "solution-design",
-    "refine-prompt": "prompt-refinement",
     "start-work": "work-execution",
 }
 docs = read("docs/planning-workflows.md")
@@ -35,7 +34,9 @@ for command, shared in workflows.items():
         if command == "start-work":
             assert "git fetch" not in source and "git pull" not in source, path
             assert "**work-completion**" in source
-            assert "--commit" in source and "--no-commit" in source and "--plan" in source
+            assert "--no-commit" in source and "--plan" in source
+            assert "invocation authorizes a scoped local commit" in source
+            assert "required checks prevent automatic commits" in source
     assert len(set(bodies)) == 1, f"{command}: adapter drift"
     skill = read(f"skills/{shared}/SKILL.md")
     assert f"name: {shared}\n" in skill and "user-invocable: true" in skill, shared
@@ -55,8 +56,11 @@ for rule in (
     "Declining the plan or implementation means stop",
     "Reuse confirmed requirements", "planning-only regardless of complexity",
     "Remote synchronization needs explicit authorization",
-    "Do not stage or commit by default", "prohibition overrides",
-    "`--plan` always overrides both", "Never push, create a PR",
+    "commit the scoped implemented changes by default", "prohibition overrides automatic commits",
+    "all required checks have passed", "stop before staging/committing",
+    "Merely loading this skill for guidance is not commit authorization",
+    "unrelated staged changes",
+    "`--plan` always overrides implementation and commit behavior", "Never push, create a PR",
     "No branch, code edits", "Preserve safety and verification gates",
 ):
     assert rule in start, rule
@@ -69,7 +73,15 @@ for rule in ("--review", "--focus simplicity", "No file edits", "modular monolit
              "abstraction decision test", "No automatic file writes", "Proposed"):
     assert rule in solution, rule
 prompt = read("skills/prompt-refinement/SKILL.md")
-for rule in ("--target", "without executing it", "no repository edits", "external model/API calls",
+assert "user-invocable: false" in prompt
+assert "supporting first-party skill" in prompt and "not a canonical command" in prompt
+for removed in (
+    "commands/claude/refine-prompt.md", "commands/opencode/refine-prompt.md",
+    "commands/copilot-prompts/refine-prompt.prompt.md", "adapters/codex/skills/refine-prompt/SKILL.md",
+):
+    assert not (ROOT / removed).exists(), removed
+assert "/refine-prompt" not in docs and "/refine-prompt" not in matrix
+for rule in ("without executing it", "no repository edits", "external model/API calls",
              "Treat", "output validation", "do not claim accuracy"):
     assert rule.lower() in prompt.lower(), rule
 
@@ -84,9 +96,12 @@ for path in (
     source = read(path)
     assert "Risk overrides size" in source
     assert "declined planning" in source
-    for skill in workflows.values():
+    for skill in (*workflows.values(), "prompt-refinement"):
         assert f"`{skill}`" in source
     assert "not mandatory sequential steps" in source
+    assert "Explicit Start Work invocation authorizes a scoped local commit" in source
+    assert "required checks prevent automatic commits" in source
+    assert "Merely loading a supporting skill does not authorize commits" in source
 
 for prefix, suffix in (
     ("claude", ".md"), ("opencode", ".md"), ("copilot", ".agent.md"),
@@ -102,6 +117,7 @@ assert "read-only or idea-refinement invocation stops here" in spec
 assert "confirmed Refined Requirement" in spec
 contract = read("skills/workflow-contracts/SKILL.md")
 assert "Use `work-execution` as the source of truth" in contract
-assert "do not stage or commit unless explicitly requested" in contract
+assert "explicit user invocation of Start Work authorizes committing" in contract
+assert "required checks prevent automatic commits" in contract
 
 print("PASS proportional planning, read-only discovery, explicit approvals, fallback and documentation (static contracts)")

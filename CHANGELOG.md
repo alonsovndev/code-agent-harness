@@ -7,8 +7,8 @@ Notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Added
 
 - Three portable backend workflows for greenfield services, read-only audits and approved incremental improvements, with focus options and first-party Java/Spring Boot guidance.
-- Three read-only discovery workflows for idea refinement, solution design and prompt engineering; optional planning skill references.
-- Proportional start-work planning and consistent approvals across providers; commits and remote synchronization are explicit opt-ins.
+- Two read-only discovery workflows for idea refinement and solution design, plus supporting prompt engineering guidance and optional planning skill references.
+- Proportional start-work planning and consistent approvals across providers; verified local commits by default after explicit Start Work invocation, with opt-out and required-check gates; remote synchronization remains explicit.
 - Three portable mobile workflows for greenfield apps, read-only audits and approved improvements; platform-specific evidence and delivery approval gates.
 - Refresh optional Expo skill references and add mobile capability discovery without bundling third-party implementations.
 - Three optional backend community catalog references for PostgreSQL, debugging and project-scoped security review; no third-party skill implementations bundled.

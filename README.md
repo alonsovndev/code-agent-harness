@@ -23,7 +23,7 @@ Code Agent Harness is an independent open-source project, not affiliated with or
 Without a common setup, each coding assistant can require separately maintained instructions, commands, and review criteria. Code Agent Harness gives you:
 
 - **One source of truth:** versioned engineering rules, first-party skills, agents, and command equivalents.
-- **Repeatable workflows:** 37 canonical commands for planning, development, reviews, debugging, tests, and releases.
+- **Repeatable workflows:** 36 canonical commands for planning, development, reviews, debugging, tests, and releases.
 - **Portable handoffs:** move from Claude to Codex (or another CLI) with an explicit, inspectable Markdown summary.
 - **Human control:** existing repository rules, quality gates, provider permissions, and approval boundaries stay in place.
 - **Cross-platform setup:** macOS, Linux, WSL2, and native Windows 11.
@@ -140,7 +140,7 @@ Open an existing application repository with a clean working tree. Launch Claude
 /start-work Fix the existing task-title validation so whitespace-only titles are rejected. Preserve the documented behavior and add a regression test. Do not push or open a pull request.
 ~~~
 
-For Codex CLI, invoke `$start-work` instead. The workflow checks context, sizes the task and may create a branch, implement and run checks. Commits require explicit permission; remote synchronization does too. Medium and large/high-risk work stop for plan approval before editing. Review actual changes and check results; no provider is automatically invoked. For a planning-only run, use `/start-work --plan` with the same context; it prepares a local spec after confirmation (or inline if read-only), without creating a branch or changing application code.
+For Codex CLI, invoke `$start-work` instead. The workflow checks context, sizes the task and may create a working branch, implement, run checks and commit the scoped changes by default after required checks pass. Use `--no-commit` to opt out. Remote synchronization requires separate authorization. Medium and large/high-risk work stop for plan approval before editing. Review actual changes and check results; no provider is automatically invoked. For a planning-only run, use `/start-work --plan` with the same context; it prepares a local spec after confirmation (or inline if read-only), without creating a branch or changing application code.
 
 See the [step-by-step quickstart](docs/quickstart.md) and [FAQ](docs/faq.md).
 
@@ -197,7 +197,7 @@ The repository contains:
 | `instructions/` | Shared rules, coding conventions, and stack-specific guidelines |
 | `skills/` | Original first-party, reusable engineering playbooks |
 | `agents/` | Specialist reviewer, engineering, and domain-agent definitions |
-| `commands/` and `adapters/codex/skills/` | Provider-specific entry points for the 37 canonical workflows |
+| `commands/` and `adapters/codex/skills/` | Provider-specific entry points for the 36 canonical workflows |
 | `orchestration/` | Handoffs, task templates, quality gates, and routing guidance |
 | `scripts/` | Safe setup, verification, uninstall, release bootstrap, and self-tests |
 | `docs/` | Architecture, usage, safety, troubleshooting, and contribution guides |
@@ -240,7 +240,7 @@ Plan new apps with `create-mobile`, review existing apps with `audit-mobile`, or
 
 ## Discovery and planning workflows
 
-Use `refine-idea` to explore and clarify a problem, `design-solution` to compare technical alternatives or review unnecessary complexity, and `refine-prompt` to draft or improve a prompt. These independent workflows are read-only; `start-work` adapts planning to actual complexity and risk. See [Planning workflows](docs/planning-workflows.md) for entry points, optional skills and permission boundaries.
+Use `refine-idea` to explore and clarify a problem, `design-solution` to compare technical alternatives or review unnecessary complexity, while `prompt-refinement` remains a supporting skill selected when relevant. The two independent discovery workflows are read-only; `start-work` adapts planning to actual complexity and risk. See [Planning workflows](docs/planning-workflows.md) for entry points, optional skills and permission boundaries.
 
 ## Examples worth trying
 

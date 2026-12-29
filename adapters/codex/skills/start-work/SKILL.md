@@ -1,6 +1,6 @@
 ---
 name: start-work
-description: "Start work with proportional planning and explicit implementation and commit boundaries"
+description: "Start work with proportional planning, implementation and verified local commits"
 ---
 
 Use this skill when the user invokes $start-work or asks for this workflow.
@@ -9,7 +9,7 @@ Use this skill when the user invokes $start-work or asks for this workflow.
 
 ## Intent
 
-Use the `work-execution` skill as the source of truth. Pass all requirements and options. Classify complexity and risk, reuse confirmed requirements and apply the shared small/medium/large planning rules. Medium and large work stop for explicit plan approval. --plan stops after planning. Do not stage or commit unless explicitly requested (including --commit); --no-commit or a prohibition overrides it; never synchronize remotes or push without authorization.
+Use the `work-execution` skill as the source of truth. Pass all requirements and options. Classify complexity and risk, reuse confirmed requirements and apply the shared small/medium/large planning rules. Medium and large work stop for explicit plan approval. --plan stops after planning. An explicit Start Work invocation authorizes a scoped local commit after required checks pass; --no-commit or a prohibition overrides it. Failed, blocked or not-run required checks prevent automatic commits. Never synchronize remotes or push without authorization.
 
 ## Required output
 

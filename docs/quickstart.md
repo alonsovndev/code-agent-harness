@@ -105,7 +105,7 @@ Use a small bug fix with explicit acceptance criteria. For example, in a task AP
 
 Enter this inside Claude Code or OpenCode, not the terminal shell. In Codex CLI, invoke `$start-work` with the same context.
 
-The workflow inspects the repository, determines the scope, and may create a working branch, implement the change, run checks, and commit locally only when explicitly authorized. Medium and large/high-risk tasks pause for plan approval. Remote synchronization requires authorization. A dirty working tree requires a decision before branching. If you only want a plan, use `/start-work --plan` with the same context; this can write a local spec after confirmation (or remain inline when read-only) but does not create a branch or edit application code.
+The workflow inspects the repository, determines the scope, and may create a working branch, implement the change, run checks, and commit scoped changes locally by default after required checks pass. Use `--no-commit` to opt out. Medium and large/high-risk tasks pause for plan approval. Remote synchronization requires authorization. A dirty working tree requires a decision before branching. If you only want a plan, use `/start-work --plan` with the same context; this can write a local spec after confirmation (or remain inline when read-only) but does not create a branch or edit application code.
 
 Review the actual branch, diff (including committed changes), regression test and check results. Do not treat a proposed plan or an unrun check as successful implementation. You may also use `/verify-changes --plan` to preview checks, then `/verify-changes` to run them when safe.
 
@@ -127,4 +127,4 @@ Ask it to reconcile the actual branch and changes with the handoff before contin
 - Review-only workflows should not change your repository. Working flows such as `start-work` and `generate-tests` have different scopes; read command docs first.
 - The archive checksum is not an independent digital signature.
 
-For all 37 commands and provider entry points, see [Harness matrix](harness-matrix.md). For Windows, see [Native Windows guide](windows.md). For common setup and usage questions, see [FAQ](faq.md).
+For all 36 commands and provider entry points, see [Harness matrix](harness-matrix.md). For Windows, see [Native Windows guide](windows.md). For common setup and usage questions, see [FAQ](faq.md).

@@ -29,6 +29,8 @@ Use `<type>/<short-desc>` where `<type>` is a Conventional Commit type (for exam
 
 ## Push policy
 
+An explicit Start Work invocation authorizes committing only the scoped implementation on a safe named working branch after approval where required and passing all required checks. `--plan`, `--no-commit` and user/project prohibitions take precedence. If a required check fails or remains unverified, leave changes uncommitted. Loading a skill for guidance does not authorize staging or committing. Remote synchronization and pushing require separate authorization.
+
 Agents push commits only from named working branches (`feat/*`, `fix/*`, `refactor/*`, `chore/*`, `docs/*`, `test/*`, `perf/*`, `style/*`, `build/*`, `ci/*`, `revert/*`, `hotfix/*`, or another named branch), and only when the user explicitly asks — or when the create-PR flow has been invoked, which pre-approves committing the current changes (with logical splits), pushing the working branch, and creating the PR without further approval prompts. Never push commits on `main`, `master`, or a detached HEAD — not even with explicit approval, and not within the create-PR flow. When a protected branch needs a push (release tag, `main` fast-forward), the agent performs the local step and hands the user the exact command to run.
 
 ## Required preflight
