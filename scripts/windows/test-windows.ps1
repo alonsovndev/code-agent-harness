@@ -86,6 +86,28 @@ try {
     Run-Cah $verify @{ Harness = @('claude','codex'); SkipCliCheck = $true }
     Assert-Cah (@(Get-ChildItem -LiteralPath (Split-Path -Parent $originalClaude) -Filter 'AGENTS.md.backup-*').Count -eq 1) 'idempotent reinstall does not create duplicate backups'
 
+    # Simulate an older fingerprinted Codex workflow and confirm selective refresh
+    # removes only the retired managed copy and restores any previous user skill.
+    . (Join-Path $PSScriptRoot 'lib\common.ps1')
+    $retiredSource = Join-Path $work 'retired-review-design-source'
+    [void](New-Item -ItemType Directory -Path $retiredSource)
+    [IO.File]::WriteAllText((Join-Path $retiredSource 'SKILL.md'), 'old CAH design workflow')
+    $retiredTarget = Join-Path $fixtureHome '.codex\skills\review-design'
+    [void](New-Item -ItemType Directory -Path $retiredTarget)
+    [IO.File]::WriteAllText((Join-Path $retiredTarget 'SKILL.md'), 'original user skill')
+    $oldState = Read-CahState
+    $oldSpec = [pscustomobject]@{ source = $retiredSource; target = $retiredTarget; kind = 'directory' }
+    Install-CahSpec -Spec $oldSpec -State $oldState -DryRun $false
+    Run-Cah $install @{ Harness = @('claude') }
+    Assert-Cah ((Get-Content -LiteralPath (Join-Path $retiredTarget 'SKILL.md') -Raw) -eq 'old CAH design workflow') 'unselected Codex workflow is untouched'
+    Run-Cah $install @{ Harness = @('codex'); DryRun = $true }
+    Assert-Cah ((Get-Content -LiteralPath (Join-Path $retiredTarget 'SKILL.md') -Raw) -eq 'old CAH design workflow') 'retired workflow dry-run makes no changes'
+    Run-Cah $install @{ Harness = @('codex') }
+    Assert-Cah ((Get-Content -LiteralPath (Join-Path $retiredTarget 'SKILL.md') -Raw) -eq 'original user skill') 'retired managed workflow removed and original skill restored'
+    Assert-Cah (-not (Find-CahEntry (Read-CahState) $retiredTarget)) 'retired workflow ownership cleared'
+    Run-Cah $install @{ Harness = @('codex') }
+    Assert-Cah ((Get-Content -LiteralPath (Join-Path $retiredTarget 'SKILL.md') -Raw) -eq 'original user skill') 'unowned skill with retired name preserved'
+
     $managed = Join-Path $fixtureHome '.claude\CLAUDE.md'
     Add-Content -LiteralPath $managed -Value 'manual user change'
     Expect-CahFailure $install @{ Harness = @('claude','codex') } 'managed user edits during reinstall'
