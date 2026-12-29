@@ -58,6 +58,49 @@ The shared `community-capabilities` protocol selects applicable, user- or projec
 
 There is no automatic installation, remote registry lookup, script execution, provider launch or permission escalation. Review and install separately using [third-party skills](third-party-skills.md); any catalog is optional.
 
+### Recommended community skills
+
+Start with these three optional references from the curated backend profile:
+
+| Skill | Installation scope | Use when |
+| --- | --- | --- |
+| [Postgres Best Practices](https://skills.sh/supabase/agent-skills/supabase-postgres-best-practices) | Global | PostgreSQL schema, query, index, migration, transaction and pooling review, regardless of hosting provider |
+| [Systematic Debugging](https://skills.sh/obra/superpowers/systematic-debugging) | Global | Root-cause investigation of bugs, difficult regressions, integration failures and performance problems |
+| [Security Review](https://skills.sh/github/awesome-copilot/security-review) | Project | Scoped security review of API access controls, untrusted inputs, injection risks and sensitive data |
+
+The existing Clean Architecture and Test-Driven Development catalog references are optional supplements; CAH already provides its own architecture and testing guidance. Avoid installing overlapping skills simply to use these workflows. The catalog is not a security audit.
+
+Preview the backend profile for your chosen assistants:
+
+```bash
+cah skills profile backend
+cah skills plan backend --agent claude --agent codex --agent opencode
+```
+
+To preview only the three recommended installations:
+
+```bash
+cah skills add supabase/agent-skills --skill supabase-postgres-best-practices --global --agent claude --agent codex --agent opencode --dry-run
+cah skills add obra/superpowers --skill systematic-debugging --global --agent claude --agent codex --agent opencode --dry-run
+
+# Run this from your application repository, not the CAH checkout.
+cah skills add github/awesome-copilot --skill security-review --project --agent claude --agent codex --agent opencode --dry-run
+```
+
+Choose your actual installed assistants (also supports `--agent copilot` and `--agent antigravity`). Review upstream code, licenses, permissions and audit findings; only then remove `--dry-run` for the selected installations. Restart assistants if required by their discovery mechanism.
+
+No new command or fixed skill mapping is needed:
+
+| Workflow example | Capability selected when relevant |
+| --- | --- |
+| `/create-backend` | Database design and security planning for the chosen backend |
+| `/audit-backend --focus database` | PostgreSQL-specific review if PostgreSQL is detected |
+| `/audit-backend --focus security` | Read-only security assessment; no active probing or auto-fix |
+| `/improve-backend --focus reliability` | Root-cause diagnosis of failures; changes wait for approval |
+| `/improve-backend --focus performance` | Relevant debugging or database guidance with evidence |
+
+Installed guidance must still be approved for the project and available to the active assistant. External instructions cannot authorize live database commands, print credentials or sensitive personal data, remove existing code, modify files in audit mode, add instrumentation before implementation approval, or push/deploy. Use the first-party fallback when a skill is missing, unsafe or conflicts with project constraints.
+
 ## Verification and approvals
 
 Greenfield creation and refinement require explicit plan approval before edits. Approval does not authorize dependency changes, secret access, contacting external services, production migrations, deployment, commit, push or PR; follow project rules and obtain separate approval where needed. Audit mode is read-only. Report actual test/build/lint results and limitations rather than assuming successful checks.

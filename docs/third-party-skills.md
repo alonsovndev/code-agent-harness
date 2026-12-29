@@ -105,6 +105,8 @@ From a developer checkout, use `bash scripts/community-skills.sh catalog` or `ba
 
 The curated catalog records listing URLs and a check date only, **not** audited licensing, approved binaries, or reproducible version pins. Confirm the upstream repository, current skill contents, license, executable scripts, prompts and needed permissions before installation or update. See [Catalog contribution policy](../catalog/README.md) for adding and maintaining references.
 
+For backend projects, the [recommended community skills and installation previews](backend-workflows.md#recommended-community-skills) cover PostgreSQL, root-cause debugging and project-scoped security review. Use `cah skills plan backend --agent claude --agent codex` to review the complete profile, including optional architecture and testing guidance.
+
 ## Using installed skills in development workflows
 
 The [web workflows](web-workflows.md) and [backend workflows](backend-workflows.md) select relevant, approved skills from the current assistant by capability, not a fixed third-party name. The catalog is a discovery aid only, not a runtime dependency. Use `--first-party-only` to skip community guidance. When discovery or loading is unavailable, the first-party checks still apply. Installation is not permission to execute scripts, access secrets or contact external services.

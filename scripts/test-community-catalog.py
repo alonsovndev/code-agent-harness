@@ -61,6 +61,21 @@ def main() -> None:
                     ("plan", "frontend", "--agent", "unknown"), ("plan", "frontend", "--scope", "global")]:
         result = invoke(*invalid)
         assert result.returncode != 0, invalid
+    backend_plan = invoke("plan", "backend", "--agent", "claude", "--agent", "codex", "--agent", "opencode")
+    assert backend_plan.returncode == 0, backend_plan.stderr
+    recommended = [
+        ("supabase/agent-skills", "supabase-postgres-best-practices", "global"),
+        ("obra/superpowers", "systematic-debugging", "global"),
+        ("github/awesome-copilot", "security-review", "project"),
+    ]
+    commands = [line.strip() for line in backend_plan.stdout.splitlines() if line.startswith("  cah skills add")]
+    assert commands[:3] == [
+        f"cah skills add {source} --skill {skill} --{scope} --agent claude --agent codex --agent opencode"
+        for source, skill, scope in recommended
+    ]
+    assert "clean-architecture" in profiles["backend"]["skill_ids"]
+    assert "test-driven-development" in profiles["backend"]["skill_ids"]
+    print("PASS recommended backend skills, scopes, ordering and optional supplements")
     print("PASS read-only commands, explicit agents, scopes, rejection paths")
 
     invalid = copy.deepcopy(data)

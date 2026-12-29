@@ -232,7 +232,7 @@ Create a new site with `create-web`, audit an existing site with `audit-web`, or
 
 ## Backend development workflows
 
-Plan and create a backend with `create-backend`, assess an existing service with `audit-backend`, or review and incrementally improve one with `improve-backend`. Use `improve-backend --audit` for a read-only review or `audit-backend --focus security` for a focused assessment. First-party guidance includes Python/FastAPI and Java/Spring Boot, without mandating either stack. See [Backend workflows](docs/backend-workflows.md) for provider entry points, supported focuses, capability selection and approval gates.
+Plan and create a backend with `create-backend`, assess an existing service with `audit-backend`, or review and incrementally improve one with `improve-backend`. Use `improve-backend --audit` for a read-only review or `audit-backend --focus security` for a focused assessment. First-party guidance includes Python/FastAPI and Java/Spring Boot, without mandating either stack. Preview optional recommended backend skills with `cah skills plan backend --agent claude --agent codex`. See [Backend workflows](docs/backend-workflows.md) for provider entry points, supported focuses, installation recommendations and approval gates.
 
 ## Examples worth trying
 

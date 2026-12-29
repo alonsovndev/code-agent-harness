@@ -22,6 +22,8 @@ A plan is **read-only** and prints one `cah skills add` command per suggested sk
 
 **Scope policy:** cross-project skills can be installed once globally and discovered by all compatible tools/projects. Project-local skills remain under the selected repository. For project installs, change directory to the **target application** before running a suggested command, not this harness.
 
+The [backend installation recommendations](../docs/backend-workflows.md#recommended-community-skills) prioritize PostgreSQL, root-cause debugging and project-scoped security review; architecture and TDD supplements remain optional.
+
 ## Contributing a catalog entry
 
 1. Verify the **original upstream repository**, the exact skill name and corresponding skills.sh listing URL. Avoid forks and aliases unless explicitly justified.

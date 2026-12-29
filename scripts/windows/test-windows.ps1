@@ -195,6 +195,10 @@ try {
         $planText = ((& $catalog -CatalogArgs @('plan','frontend','--agent','claude','--agent','codex')) -join "`n")
         Assert-Cah ($planText.Contains('cah skills add pbakaus/impeccable --skill impeccable --global --agent claude --agent codex')) 'native Windows plan prints global Impeccable command'
         Assert-Cah ($planText.Contains('cah skills add addyosmani/web-quality-skills --skill seo --project --agent claude --agent codex')) 'native Windows plan scopes SEO to project'
+        $backendPlan = ((& $catalog -CatalogArgs @('plan','backend','--agent','claude','--agent','codex','--agent','opencode')) -join "`n")
+        Assert-Cah ($backendPlan.Contains('cah skills add supabase/agent-skills --skill supabase-postgres-best-practices --global --agent claude --agent codex --agent opencode')) 'native Windows backend plan scopes PostgreSQL guidance globally'
+        Assert-Cah ($backendPlan.Contains('cah skills add obra/superpowers --skill systematic-debugging --global --agent claude --agent codex --agent opencode')) 'native Windows backend plan scopes debugging globally'
+        Assert-Cah ($backendPlan.Contains('cah skills add github/awesome-copilot --skill security-review --project --agent claude --agent codex --agent opencode')) 'native Windows backend plan scopes security review to project'
         $override = ((& $catalog -CatalogArgs @('plan','frontend','--agent','claude','--scope','project')) -join "`n")
         Assert-Cah ($override.Contains('cah skills add pbakaus/impeccable --skill impeccable --project --agent claude')) 'plan allows explicit scope override'
         Expect-CahFailure $catalog @{ CatalogArgs = @('profile','unknown') } 'unknown catalog profile'
