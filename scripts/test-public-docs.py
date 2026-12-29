@@ -27,6 +27,7 @@ public_pages = [
     "docs/windows.md",
     "docs/winget.md",
     "docs/architecture-overview.md",
+    "docs/web-workflows.md",
     "docs/example-workflows.md",
     "docs/social-launch-kit.md",
     "docs/third-party-skills.md",

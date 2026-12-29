@@ -35,8 +35,15 @@ try {
         $homeRoot = Get-CahHome
         $skillRoots = @('.agents\skills','.claude\skills','.codex\skills','.copilot\skills','.gemini\config\skills') | ForEach-Object { Join-Path $homeRoot $_ }
         $stale = @($state.entries | Where-Object { $_.target -notin $desired -and (Split-Path -Parent $_.target) -in $skillRoots })
-        Assert-CahPlanSafe -Specs $stale -State $state -Removing $true
+    } elseif ('codex' -in $selected) {
+        # The retired review-design workflow used an individual managed Codex copy.
+        # Other stale copies are not inferred from names or removed here.
+        $retired = Join-Path (Get-CahHome) '.codex\skills\review-design'
+        if ($retired -notin @($specs | ForEach-Object { $_.target })) {
+            $stale = @($state.entries | Where-Object { $_.target -ieq $retired })
+        }
     }
+    Assert-CahPlanSafe -Specs $stale -State $state -Removing $true
     # Record initial package ownership before copying so interrupted setup is recoverable.
     if ($packageVersion -and -not $DryRun -and -not (Test-Path -LiteralPath (Join-Path (Get-CahStateDir) 'active.json'))) {
         Set-CahActive -RepoRoot $repo -Version $packageVersion -Distribution WinGet
